@@ -2347,17 +2347,6 @@
         icon: "💛"
       },
       {
-        id: "teach-massage-6",
-        category: "volunteer",
-        categoryLabel: "公益志工服務",
-        title: "協助需要幫忙的人輔導教學（六）",
-        caption: "課堂實作交流與按摩技術指導紀錄。",
-        src: "./images/teach-massage-6.jpg",
-        fileName: "宋晴天_輔導教學_06.jpg",
-        accent: "#8C5E1A",
-        icon: "💛"
-      },
-      {
         id: "teach-massage-7",
         category: "volunteer",
         categoryLabel: "公益志工服務",
@@ -3326,44 +3315,124 @@
       p => ["baseball", "volunteer", "campus"].includes(p.category) && !GALLERY_EXCLUDED_IDS.has(p.id)
     );
 
+    function buildGalleryGroups(items) {
+      const groupMap = new Map();
+      items.forEach(item => {
+        const baseTitle = item.title.replace(/（[一二三四五六七八九十\d]+）$/, "").trim();
+        const groupKey = `${item.category}::${baseTitle}`;
+        if (!groupMap.has(groupKey)) {
+          groupMap.set(groupKey, {
+            id: item.id,
+            category: item.category,
+            categoryLabel: item.categoryLabel,
+            title: baseTitle,
+            caption: item.caption,
+            icon: item.icon,
+            accent: item.accent,
+            photos: []
+          });
+        }
+        groupMap.get(groupKey).photos.push(item);
+      });
+      return Array.from(groupMap.values());
+    }
+
     function renderGallery(filter = "all") {
       galleryGrid.innerHTML = "";
-      const list = filter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(p => p.category === filter);
+      const rawList = filter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(p => p.category === filter);
+      const list = buildGalleryGroups(rawList);
 
-      list.forEach(item => {
+      list.forEach(group => {
         const card = document.createElement("article");
         card.className = "photo-card is-gallery-card";
 
-        const thumbBtn = document.createElement("button");
-        thumbBtn.type = "button";
-        thumbBtn.className = "photo-thumb-btn";
-        thumbBtn.setAttribute("aria-label", `放大檢視：${item.title}`);
+        const mediaWrap = document.createElement("div");
+        mediaWrap.className = "photo-thumb-btn";
+        mediaWrap.style.position = "relative";
 
         const img = document.createElement("img");
-        img.alt = `${item.title} — ${getPhotoCaption(item)}`;
-        const fallback = makePlaceholderSvg(item.title, item.categoryLabel, item.icon, item.accent);
+        let activeIdx = 0;
+
+        function getActiveItem() {
+          return group.photos[activeIdx] || group.photos[0];
+        }
+
         function applyGalleryImg() {
-          const custom = customPhotoCache[item.id];
+          const cur = getActiveItem();
+          img.alt = `${group.title} — ${getPhotoCaption(cur)}`;
+          const fallback = makePlaceholderSvg(group.title, group.categoryLabel, group.icon, group.accent);
+          const custom = customPhotoCache[cur.id];
           if (custom) {
             img.dataset.isFallback = "false";
             img.src = custom.dataUrl;
           } else {
-            bindImageWithFallback(img, item.src, fallback);
+            bindImageWithFallback(img, cur.src, fallback);
           }
         }
+        group.photos.forEach(p => registerPhotoUpdater(p.id, applyGalleryImg));
         applyGalleryImg();
-        registerPhotoUpdater(item.id, applyGalleryImg);
 
-        thumbBtn.appendChild(img);
-        thumbBtn.addEventListener("click", () => openLightbox(img.src, item.title, getPhotoCaption(item)));
+        mediaWrap.appendChild(img);
+        mediaWrap.addEventListener("click", () => {
+          const cur = getActiveItem();
+          openLightbox(img.src, group.title, getPhotoCaption(cur));
+        });
+
+        card.appendChild(mediaWrap);
+
+        if (group.photos.length > 1) {
+          const counter = document.createElement("span");
+          counter.className = "slot-counter";
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "slot-nav-btn prev";
+          prevBtn.setAttribute("aria-label", "上一張照片");
+          prevBtn.textContent = "‹";
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "slot-nav-btn next";
+          nextBtn.setAttribute("aria-label", "下一張照片");
+          nextBtn.textContent = "›";
+          mediaWrap.appendChild(counter);
+          mediaWrap.appendChild(prevBtn);
+          mediaWrap.appendChild(nextBtn);
+
+          const thumbsBar = document.createElement("div");
+          thumbsBar.className = "mini-thumbs";
+          thumbsBar.style.padding = "6px 14px 0";
+          const thumbBtns = group.photos.map((p, idx) => {
+            const tb = document.createElement("button");
+            tb.type = "button";
+            tb.className = "mini-thumb-btn";
+            tb.setAttribute("aria-label", `切換至第 ${idx + 1} 張`);
+            const tImg = document.createElement("img");
+            tImg.src = p.src;
+            tImg.alt = p.title;
+            tb.appendChild(tImg);
+            tb.addEventListener("click", () => setGroupPhoto(idx));
+            thumbsBar.appendChild(tb);
+            return tb;
+          });
+          card.appendChild(thumbsBar);
+
+          function setGroupPhoto(idx) {
+            activeIdx = (idx + group.photos.length) % group.photos.length;
+            applyGalleryImg();
+            counter.textContent = `${activeIdx + 1} / ${group.photos.length}`;
+            thumbBtns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+          }
+          prevBtn.addEventListener("click", (e) => { e.stopPropagation(); setGroupPhoto(activeIdx - 1); });
+          nextBtn.addEventListener("click", (e) => { e.stopPropagation(); setGroupPhoto(activeIdx + 1); });
+          setGroupPhoto(0);
+        }
 
         const meta = document.createElement("div");
         meta.className = "photo-meta";
-        const currentCaption = getPhotoCaption(item);
+        const currentCaption = getPhotoCaption(group.photos[0]);
         meta.innerHTML = `
-          <span class="badge-pill" style="align-self:flex-start;">${item.categoryLabel}</span>
-          <div class="photo-title">${item.title}</div>
-          <p class="photo-caption" data-caption-for="${item.id}"></p>
+          <span class="badge-pill" style="align-self:flex-start;">${group.categoryLabel}</span>
+          <div class="photo-title">${group.title}</div>
+          <p class="photo-caption" data-caption-for="${group.photos[0].id}"></p>
         `;
         meta.querySelector(".photo-caption").textContent = currentCaption;
 
@@ -3371,19 +3440,19 @@
         captionInput.className = "caption-editor";
         captionInput.value = currentCaption;
         captionInput.placeholder = "寫下短短一段照片解說⋯⋯";
-        captionInput.setAttribute("aria-label", `編輯照片解說：${item.title}`);
+        captionInput.setAttribute("aria-label", `編輯照片解說：${group.title}`);
         captionInput.addEventListener("input", () => {
-          savePhotoCaption(item.id, captionInput.value);
-          img.alt = `${item.title} — ${captionInput.value}`;
+          const cur = getActiveItem();
+          savePhotoCaption(cur.id, captionInput.value);
+          img.alt = `${group.title} — ${captionInput.value}`;
         });
         meta.appendChild(captionInput);
 
         const editBar = document.createElement("div");
         editBar.className = "photo-edit-bar";
-        mountPhotoEditBar(editBar, item.id);
+        mountPhotoEditBar(editBar, group.photos[0].id);
         meta.appendChild(editBar);
 
-        card.appendChild(thumbBtn);
         card.appendChild(meta);
         galleryGrid.appendChild(card);
       });
