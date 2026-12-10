@@ -744,6 +744,16 @@
     body:not(.hide-photo-edit) .photo-card.is-gallery-card .photo-caption {
       display: none;
     }
+    [contenteditable="true"] {
+      outline: 1px dashed rgba(27, 107, 122, 0.45);
+      outline-offset: 2px;
+      border-radius: 4px;
+      cursor: text;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px solid var(--accent-gold);
+      background: rgba(253, 248, 236, 0.65);
+    }
     .service-card .media-slot {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -1056,8 +1066,8 @@
       <button type="button" class="tool-btn" id="btn-view-mode" aria-pressed="false" title="切換電腦／手機觀看模式">
         <span aria-hidden="true" id="view-icon">💻</span><span id="view-label">電腦模式</span>
       </button>
-      <button type="button" class="tool-btn active" id="btn-edit-photos" aria-pressed="true" title="顯示或隱藏每張照片的抽換上傳按鈕">
-        <span aria-hidden="true">📷</span><span id="edit-photos-label">抽換照片：開</span>
+      <button type="button" class="tool-btn active" id="btn-edit-photos" aria-pressed="true" title="開啟或關閉自主編輯模式（可修改文字標題與抽換照片）">
+        <span aria-hidden="true">✏️</span><span id="edit-photos-label">編輯模式：開</span>
       </button>
       <button type="button" class="tool-btn tool-btn-download" id="btn-topbar-download-all" title="一鍵下載全部授權照片">
         <span aria-hidden="true">📥</span><span>一鍵下載全部照片</span>
@@ -2469,14 +2479,56 @@
       viewLabel.textContent = isMobile ? "手機模式" : "電腦模式";
     });
 
-    /* 抽換照片編輯模式切換 */
+    /* 自主編輯模式切換（可同時修改所有標題／文案與抽換照片） */
+    const TEXT_STORAGE_KEY = "andre_custom_texts_v1";
+    let customTextCache = {};
+    try {
+      customTextCache = JSON.parse(localStorage.getItem(TEXT_STORAGE_KEY) || "{}");
+    } catch (_) {}
+
+    const EDITABLE_SELECTOR = [
+      ".eyebrow", ".section-title", ".section-lead", ".hero-meta", ".hero-welcome",
+      ".hub-title", ".hub-desc",
+      ".letter-salutation", ".letter-body p", ".pillar-item strong", ".pillar-item span", ".letter-signoff",
+      ".cert-header h3", ".cert-list li",
+      ".service-header h3", ".service-card p"
+    ].join(", ");
+
+    function applyEditModeToTexts(enabled) {
+      document.querySelectorAll(EDITABLE_SELECTOR).forEach((el, idx) => {
+        const key = el.dataset.editId || `txt-${idx}`;
+        el.dataset.editId = key;
+        if (enabled) {
+          el.setAttribute("contenteditable", "true");
+        } else {
+          el.removeAttribute("contenteditable");
+        }
+      });
+    }
+
+    document.querySelectorAll(EDITABLE_SELECTOR).forEach((el, idx) => {
+      const key = `txt-${idx}`;
+      el.dataset.editId = key;
+      if (Object.prototype.hasOwnProperty.call(customTextCache, key)) {
+        el.textContent = customTextCache[key];
+      }
+      el.addEventListener("input", () => {
+        customTextCache[key] = el.textContent;
+        try {
+          localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(customTextCache));
+        } catch (_) {}
+      });
+    });
+    applyEditModeToTexts(true);
+
     const btnEditPhotos = document.getElementById("btn-edit-photos");
     const editPhotosLabel = document.getElementById("edit-photos-label");
     btnEditPhotos.addEventListener("click", () => {
       const hidden = document.body.classList.toggle("hide-photo-edit");
       btnEditPhotos.setAttribute("aria-pressed", String(!hidden));
       btnEditPhotos.classList.toggle("active", !hidden);
-      editPhotosLabel.textContent = hidden ? "抽換照片：關" : "抽換照片：開";
+      editPhotosLabel.textContent = hidden ? "編輯模式：關" : "編輯模式：開";
+      applyEditModeToTexts(!hidden);
     });
 
     /* ========================================================================
