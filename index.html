@@ -1043,7 +1043,7 @@
     }
   </style>
 </head>
-<body>
+<body class="hide-photo-edit">
   <a href="#main-stage" class="skip-link">跳至主要內容</a>
   <div id="a11y-announcer" class="sr-only" aria-live="polite"></div>
 
@@ -1067,8 +1067,8 @@
       <button type="button" class="tool-btn" id="btn-view-mode" aria-pressed="false" title="切換電腦／手機觀看模式">
         <span aria-hidden="true" id="view-icon">💻</span><span id="view-label">電腦模式</span>
       </button>
-      <button type="button" class="tool-btn active" id="btn-edit-photos" aria-pressed="true" title="開啟或關閉自主編輯模式（可修改文字標題與抽換照片）">
-        <span aria-hidden="true">✏️</span><span id="edit-photos-label">編輯模式：開</span>
+      <button type="button" class="tool-btn" id="btn-edit-photos" aria-pressed="false" title="需輸入密碼開啟自主編輯模式（可修改文字標題與抽換照片）">
+        <span aria-hidden="true">🔒</span><span id="edit-photos-label">編輯模式：關</span>
       </button>
       <button type="button" class="tool-btn tool-btn-download" id="btn-topbar-download-all" title="一鍵下載全部授權照片">
         <span aria-hidden="true">📥</span><span>一鍵下載全部照片</span>
@@ -2520,16 +2520,33 @@
         } catch (_) {}
       });
     });
-    applyEditModeToTexts(true);
+    applyEditModeToTexts(false);
 
     const btnEditPhotos = document.getElementById("btn-edit-photos");
     const editPhotosLabel = document.getElementById("edit-photos-label");
     btnEditPhotos.addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-photo-edit");
-      btnEditPhotos.setAttribute("aria-pressed", String(!hidden));
-      btnEditPhotos.classList.toggle("active", !hidden);
-      editPhotosLabel.textContent = hidden ? "編輯模式：關" : "編輯模式：開";
-      applyEditModeToTexts(!hidden);
+      const isCurrentlyHidden = document.body.classList.contains("hide-photo-edit");
+      if (isCurrentlyHidden) {
+        const pwd = prompt("請輸入編輯模式密碼：");
+        if (pwd === null) return;
+        if (pwd.trim() !== "772") {
+          alert("密碼錯誤，無法開啟編輯模式。");
+          return;
+        }
+        document.body.classList.remove("hide-photo-edit");
+        btnEditPhotos.setAttribute("aria-pressed", "true");
+        btnEditPhotos.classList.add("active");
+        btnEditPhotos.querySelector("span[aria-hidden]").textContent = "✏️";
+        editPhotosLabel.textContent = "編輯模式：開";
+        applyEditModeToTexts(true);
+      } else {
+        document.body.classList.add("hide-photo-edit");
+        btnEditPhotos.setAttribute("aria-pressed", "false");
+        btnEditPhotos.classList.remove("active");
+        btnEditPhotos.querySelector("span[aria-hidden]").textContent = "🔒";
+        editPhotosLabel.textContent = "編輯模式：關";
+        applyEditModeToTexts(false);
+      }
     });
 
     /* ========================================================================
