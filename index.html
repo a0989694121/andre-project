@@ -839,14 +839,21 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
+      gap: 8px;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+    .cert-list li {
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 4px rgba(24, 58, 86, 0.18);
     }
     .cert-list li::before {
       content: "✦ ";
       color: var(--accent-gold);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     /* ==========================================================================
