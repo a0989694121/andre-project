@@ -3323,10 +3323,67 @@
       p => ["baseball", "volunteer", "campus"].includes(p.category) && !GALLERY_EXCLUDED_IDS.has(p.id)
     );
 
+    const GALLERY_GROUP_TITLE_MAP = {
+      // 彩虹心主題合併
+      "srv-rainbow-group": "台北市彩虹心服務協會 長照機構公益服務",
+      "srv-rainbow-post": "台北市彩虹心服務協會 長照機構公益服務",
+      // 水晶樹主題合併
+      "craft-crystal-1": "國北護「療癒水晶樹 DIY」創作",
+      "craft-crystal-2": "國北護「療癒水晶樹 DIY」創作",
+      "craft-crystal-3": "國北護「療癒水晶樹 DIY」創作",
+      "craft-crystal-4": "國北護「療癒水晶樹 DIY」創作",
+      // 公益教學合併（智障家長協會授課維持獨立主題）
+      "teach-massage-1": "公益教學與輔導授課",
+      "teach-massage-2": "公益教學與輔導授課",
+      "teach-massage-3": "公益教學與輔導授課",
+      "teach-massage-4": "公益教學與輔導授課",
+      "teach-massage-5": "公益教學與輔導授課",
+      "teach-massage-7": "公益教學與輔導授課",
+      "teach-massage-8": "公益教學與輔導授課",
+      "srv-teaching-massage": "公益教學與輔導授課",
+      "srv-welfare-teach-1": "公益教學與輔導授課",
+      "srv-welfare-teach-2": "公益教學與輔導授課",
+      // 身障運動場幫身障運動員調理獨立主題
+      "srv-lead-field-1": "身障運動場公益服務與運動員調理",
+      "srv-lead-field-2": "身障運動場公益服務與運動員調理",
+      "srv-lead-field-3": "身障運動場公益服務與運動員調理",
+      "srv-lead-field-4": "身障運動場公益服務與運動員調理",
+      // 校園生活合併
+      "photo-06": "國北護校園生活與學習紀錄",
+      "photo-07": "國北護校園生活與學習紀錄",
+      "campus-chicken-soup": "國北護校園生活與學習紀錄",
+      "campus-zongzi-1": "國北護校園生活與學習紀錄",
+      "campus-zongzi-2": "國北護校園生活與學習紀錄",
+      "campus-life-9": "國北護校園生活與學習紀錄",
+      "campus-nonvisual-group": "非視覺創作與合影",
+      "campus-nonvisual-art": "非視覺創作與合影",
+      "campus-stb-1": "EMT-1 ＆ STOP THE BLEED® 救護學習紀錄",
+      "campus-stb-2": "EMT-1 ＆ STOP THE BLEED® 救護學習紀錄",
+      "campus-emt-study": "EMT-1 ＆ STOP THE BLEED® 救護學習紀錄",
+      // 生活與馬拉松合併
+      "run-sc-marathon-1": "2026 渣打臺北公益馬拉松",
+      "run-sc-marathon-2": "2026 渣打臺北公益馬拉松",
+      "run-sc-marathon-3": "2026 渣打臺北公益馬拉松",
+      // 盲人棒球與其他重複主題合併
+      "photo-01": "臺北大巨蛋台鋼雄鷹開場表演賽",
+      "baseball-dome-1": "臺北大巨蛋台鋼雄鷹開場表演賽",
+      "baseball-dome-2": "臺北大巨蛋台鋼雄鷹開場表演賽",
+      "baseball-training": "盲人棒球訓練實況",
+      "baseball-training-2": "盲人棒球訓練實況",
+      "photo-02": "盲人棒球台灣代表隊國際賽事",
+      "baseball-team-tw-1": "盲人棒球台灣代表隊國際賽事",
+      "baseball-team-tw-2": "盲人棒球台灣代表隊國際賽事",
+      "srv-baseball-emt": "盲人棒球賽事救護與醫護組志工",
+      "srv-baseball-emt-2": "盲人棒球賽事救護與醫護組志工",
+      "srv-baseball-emt-3": "盲人棒球賽事救護與醫護組志工",
+      "srv-public-alliance": "台灣公益聯盟 生命力講師培訓",
+      "life-lecturer-reel": "台灣公益聯盟 生命力講師培訓"
+    };
+
     function buildGalleryGroups(items) {
       const groupMap = new Map();
       items.forEach(item => {
-        const baseTitle = item.title.replace(/（[一二三四五六七八九十\d]+）$/, "").trim();
+        const baseTitle = GALLERY_GROUP_TITLE_MAP[item.id] || item.title.replace(/（[一二三四五六七八九十\d]+）$/, "").trim();
         const groupKey = `${item.category}::${baseTitle}`;
         if (!groupMap.has(groupKey)) {
           groupMap.set(groupKey, {
