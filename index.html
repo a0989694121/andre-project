@@ -19,25 +19,25 @@
        設計系統：高格調醫事人員美學 (Medical Editorial & Warm Care)
        ========================================================================== */
     :root {
-      --bg-base: #FAF9F6;          /* 溫潤象牙瓷白 */
-      --bg-card: #FFFFFF;          /* 純淨醫療白 */
-      --bg-subtle: #F1F5F8;        /* 淺海霧藍 */
-      --text-primary: #102A43;     /* 深海醫療藍 */
-      --text-secondary: #334E68;   /* 沉穩石板藍 */
-      --text-muted: #627D98;       /* 柔和灰藍 */
-      --accent-teal: #1B6B7A;      /* 專業青瓷綠 */
-      --accent-gold: #B6862C;      /* 溫潤香檳金 */
-      --accent-gold-soft: #FDF8EC; /* 暖金柔底 */
-      --border-hairline: rgba(16, 42, 67, 0.12);
-      --shadow-soft: 0 10px 30px rgba(16, 42, 67, 0.06);
-      --shadow-hover: 0 16px 40px rgba(16, 42, 67, 0.12);
+      --bg-base: #87CEEB;          /* Sky Blue 晴空藍 */
+      --bg-card: #FFFFFF;          /* 純白黏土卡片 */
+      --bg-subtle: #EAF6FC;        /* 淺晴空柔底 */
+      --text-primary: #1A365D;     /* 清晰深海藍（白底內文） */
+      --text-secondary: #2D4A6E;   /* 沉穩藍 */
+      --text-muted: #526D82;       /* 柔和灰藍 */
+      --accent-teal: #FF6347;      /* Tomato 番茄紅強調色 */
+      --accent-gold: #FFD700;      /* Gold 金黃強調色 */
+      --accent-gold-soft: #FFF8DC; /* 暖金柔底 */
+      --border-hairline: rgba(255, 255, 255, 0.85);
+      --shadow-soft: 0 12px 28px rgba(26, 54, 93, 0.14), inset 0 -4px 0 rgba(26, 54, 93, 0.07), inset 0 3px 6px rgba(255, 255, 255, 0.9);
+      --shadow-hover: 0 16px 36px rgba(26, 54, 93, 0.2), inset 0 -4px 0 rgba(255, 99, 71, 0.18);
 
-      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      --font-serif: "Noto Serif TC", "PMingLiU", serif;
+      --font-sans: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "LXGW WenKai TC", "Noto Serif TC", "PMingLiU", serif;
 
       --fs-scale: 1;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
       --topbar-h: 64px;
       --bottombar-h: 64px;
     }
@@ -433,14 +433,21 @@
       font-family: var(--font-serif);
       font-size: clamp(1.65rem, 3vw, 2.35rem);
       font-weight: 700;
-      color: var(--text-primary);
+      color: #FFFFFF;
+      text-shadow: 0 3px 0 rgba(26, 54, 93, 0.28), 0 6px 14px rgba(26, 54, 93, 0.18);
       line-height: 1.35;
       margin-bottom: 10px;
+    }
+    .hero-box .section-title {
+      color: var(--text-primary);
+      text-shadow: 0 2px 0 rgba(255, 215, 0, 0.35);
     }
 
     .section-lead {
       font-size: 1.02rem;
-      color: var(--text-secondary);
+      color: #FFFFFF;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(26, 54, 93, 0.25);
       max-width: 780px;
       margin-bottom: 26px;
     }
