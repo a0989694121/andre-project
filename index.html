@@ -1114,7 +1114,7 @@
               </div>
               <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
                 <div class="hero-portrait-wrap">
-                  <img id="hero-portrait-img" data-editable-key="hero-dome" src="./images/hero-dome.jpg" alt="受獎人宋晴天受邀於台鋼雄鷹臺北大巨蛋開場表演時身穿中華隊棒球衣的形象照" />
+                  <img id="hero-portrait-img" data-editable-key="hero-dome" src="./images/hero-clay-infographic.jpg" alt="安德烈培鷹計畫（大專組）宋晴天 黏土手作風格感恩資訊圖" />
                 </div>
                 <div class="photo-edit-bar" data-edit-for="hero-dome"></div>
               </div>
@@ -2693,7 +2693,7 @@
     const heroEditBar = document.querySelector('[data-edit-for="hero-dome"]');
     function applyHeroPhoto() {
       const custom = customPhotoCache["hero-dome"];
-      heroPortraitImg.src = custom ? custom.dataUrl : "./images/hero-dome.jpg";
+      heroPortraitImg.src = custom ? custom.dataUrl : "./images/hero-clay-infographic.jpg";
     }
     registerPhotoUpdater("hero-dome", applyHeroPhoto);
     if (heroEditBar) mountPhotoEditBar(heroEditBar, "hero-dome");
