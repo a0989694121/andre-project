@@ -1,0 +1,27 @@
+【安得烈專案｜真實照片替換說明】
+
+請將您的真實照片（JPG 或 PNG 格式）放入本資料夾（images/）中，並依照以下檔名命名，網頁就會自動顯示並提供下載：
+
+■ 第 5、6 頁（藝廊與協會授權下載區）：
+- photo-01.jpg  → 2026 WBSC 盲人棒球國際盃國家隊集訓
+- photo-02.jpg  → 盲人棒球國際賽事出賽與團隊合影
+- photo-03.jpg  → 2025 雙北世界壯年運動會運動防護服務
+- photo-04.jpg  → 土城醫院摩力充電站行政與視力協助志工
+- photo-05.jpg  → 最強市民飆 5K 挑戰賽跑者舒緩支援
+- photo-06.jpg  → 長照機構關懷與視障夥伴技能教學
+- photo-07.jpg  → 國北護校園學習與醫事證照實作
+- photo-08.jpg  → 非視覺繪畫創作與觸覺藝術探索
+
+■ 第 3 頁（我的證照佐證圖）：
+- cert-medical.jpg  → 醫療與急救防護（EMT-1 / BLS / 照服員）
+- cert-massage.jpg  → 傳統整復與保健（傳統整復推拿 / 丙級按摩 / 芳療）
+- cert-info.jpg     → 資訊與語言能力（PVQC / TQC）
+- cert-honor.jpg    → 學業書卷獎與國手當選公文
+
+■ 第 4 頁（我的服務佐證圖）：
+- srv-assoc.jpg     → 新北市視障協會（土城醫院摩力充電站）
+- srv-wmg.jpg       → 2025 雙北世界壯年運動會
+- srv-run.jpg       → 最強市民飆 5K 挑戰賽
+- srv-ltc.jpg       → 長照機構關懷與技能教學
+
+提示：若您的檔案副檔名是 .png，可直接在 index.html 最下方 <script> 中的 PHOTO_DATA / SLOT_FALLBACKS 將 .jpg 改成 .png。

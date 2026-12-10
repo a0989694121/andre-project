@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>感謝中華安得烈慈善協會 ＆ 羅執行長｜宋晴天 感恩致謝與數位作品集</title>
+  <meta name="description" content="獻給社團法人中華安得烈慈善協會與羅執行長的個人感恩致謝函與數位作品集，包含專業證照、公益服務紀錄、盲棒國手生活側拍與協會專用照片下載區。" />
+
+  <!-- Google Fonts: 醫療專業高格調襯線 + 清晰無襯線 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- JSZip CDN (用於線上環境一鍵打包 ZIP；離線/本機 file:// 時會自動切換為逐張下載) -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       設計系統：高格調醫事人員美學 (Medical Editorial & Warm Care)
+       ========================================================================== */
+    :root {
+      --bg-base: #FAF9F6;          /* 溫潤象牙瓷白 */
+      --bg-card: #FFFFFF;          /* 純淨醫療白 */
+      --bg-subtle: #F1F5F8;        /* 淺海霧藍 */
+      --text-primary: #102A43;     /* 深海醫療藍 */
+      --text-secondary: #334E68;   /* 沉穩石板藍 */
+      --text-muted: #627D98;       /* 柔和灰藍 */
+      --accent-teal: #1B6B7A;      /* 專業青瓷綠 */
+      --accent-gold: #B6862C;      /* 溫潤香檳金 */
+      --accent-gold-soft: #FDF8EC; /* 暖金柔底 */
+      --border-hairline: rgba(16, 42, 67, 0.12);
+      --shadow-soft: 0 10px 30px rgba(16, 42, 67, 0.06);
+      --shadow-hover: 0 16px 40px rgba(16, 42, 67, 0.12);
+
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Noto Serif TC", "PMingLiU", serif;
+
+      --fs-scale: 1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --topbar-h: 64px;
+      --bottombar-h: 64px;
+    }
+
+    /* 大字體模式 */
+    html.font-large { --fs-scale: 1.18; }
+    html.font-xlarge { --fs-scale: 1.35; }
+
+    /* 無障礙高對比模式 */
+    html.high-contrast {
+      --bg-base: #090D12;
+      --bg-card: #121923;
+      --bg-subtle: #1B2533;
+      --text-primary: #FFFFFF;
+      --text-secondary: #E2E8F0;
+      --text-muted: #CBD5E1;
+      --accent-teal: #38BDF8;
+      --accent-gold: #FFD700;
+      --accent-gold-soft: #26220E;
+      --border-hairline: rgba(255, 215, 0, 0.45);
+      --shadow-soft: 0 0 0 1px rgba(255, 215, 0, 0.35);
+      --shadow-hover: 0 0 0 2px #FFD700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: calc(16px * var(--fs-scale));
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 明確的鍵盤焦點框（無障礙必備） */
+    :focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* 跳至主內容（螢幕報讀器快捷） */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--text-primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      z-index: 9999;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* 螢幕報讀即時通知區 */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       頂部控制列（導覽、語音、大字、高對比、電腦/手機模式切換）
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+    html.high-contrast .topbar {
+      background: rgba(9, 13, 18, 0.96);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .brand:hover { background: var(--bg-subtle); }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    html.high-contrast .brand-mark {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tool-btn:hover {
+      border-color: var(--accent-teal);
+      transform: translateY(-1px);
+    }
+    .tool-btn.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+    html.high-contrast .tool-btn.active {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+    .tool-btn-download {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+    .tool-btn-download:hover {
+      filter: brightness(1.08);
+      color: #fff;
+    }
+    html.high-contrast .tool-btn-download {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       主容器：電腦模式 vs 手機預覽模式
+       ========================================================================== */
+    .viewport-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    body.mobile-preview-mode .viewport-wrapper {
+      background: #1B2838;
+      padding: calc(var(--topbar-h) + 14px) 16px 16px;
+    }
+
+    .slides-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+
+    body.mobile-preview-mode .slides-stage {
+      width: 412px;
+      max-width: 100%;
+      height: calc(100vh - var(--topbar-h) - 28px);
+      border-radius: 34px;
+      border: 8px solid #0F172A;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .slides-track {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 每一頁獨立滿版（內部可平滑捲動以防止小螢幕/大字體切字） */
+    .slide {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: calc(var(--topbar-h) + 16px) 24px calc(var(--bottombar-h) + 18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-behavior: smooth;
+    }
+    body.mobile-preview-mode .slide {
+      padding: 24px 16px 84px;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: auto 0;
+    }
+
+    /* ==========================================================================
+       側邊分頁圓點 & 底部快捷導覽列
+       ========================================================================== */
+    .side-dots {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 900;
+    }
+    body.mobile-preview-mode .side-dots {
+      display: none;
+    }
+
+    .dot-btn {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .dot-btn[aria-current="true"] {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      transform: scale(1.25);
+    }
+    .dot-btn::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--text-primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .dot-btn:hover::after, .dot-btn:focus-visible::after {
+      opacity: 1;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottombar-h);
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 950;
+    }
+    html.high-contrast .bottom-nav {
+      background: rgba(9, 13, 18, 0.96);
+    }
+    body.mobile-preview-mode .bottom-nav {
+      position: absolute;
+      border-radius: 0 0 26px 26px;
+      padding: 0 14px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--text-primary);
+      color: #fff;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-btn.primary {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+    html.high-contrast .nav-btn.primary {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       共用排版元件
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(182, 134, 44, 0.35);
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    html.high-contrast .eyebrow {
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       第 1 頁：首頁感恩與快速跳轉中心
+       ========================================================================== */
+    .hero-box {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .hero-content { flex: 1; min-width: 0; }
+    .hero-portrait-wrap {
+      width: 220px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 12px 28px rgba(16, 42, 67, 0.14);
+      aspect-ratio: 3 / 4;
+      background: var(--bg-subtle);
+    }
+    .hero-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .hero-box { flex-direction: column-reverse; align-items: stretch; gap: 18px; }
+      .hero-portrait-wrap { width: 100%; max-width: 300px; margin: 0 auto; }
+    }
+    body.mobile-preview-mode .hero-box { flex-direction: column-reverse; align-items: stretch; gap: 18px; padding: 22px 18px; }
+    body.mobile-preview-mode .hero-portrait-wrap { width: 100%; }
+    .hero-meta {
+      display: inline-block;
+      margin-top: 8px;
+      font-weight: 600;
+      color: var(--accent-teal);
+      font-size: 1.05rem;
+    }
+    .hero-welcome {
+      margin-top: 14px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    body.mobile-preview-mode .hub-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+      font-family: inherit;
+      color: inherit;
+    }
+    .hub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-teal);
+    }
+    .hub-icon {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+    .hub-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .hub-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      flex-grow: 1;
+    }
+    .hub-cta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    /* ==========================================================================
+       第 2 頁：感謝專頁（正式信箋設計）
+       ========================================================================== */
+    .letter-paper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 6px solid var(--accent-teal);
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      font-family: "SentyGoldenBell", "新蒂金鐘體", "LXGW WenKai TC", "DFKai-SB", "標楷體", cursive, serif;
+      writing-mode: horizontal-tb;
+      direction: ltr;
+    }
+    body.mobile-preview-mode .letter-paper {
+      padding: 18px 16px;
+    }
+    .letter-salutation {
+      font-family: inherit;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .letter-body p {
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.56;
+    }
+    .letter-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .pillar-item {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      border: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+      line-height: 1.46;
+    }
+    .pillar-item strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+    .letter-signoff {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-hairline);
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       第 3 頁 & 第 4 頁：證照與公益服務網格
+       ========================================================================== */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    body.mobile-preview-mode .cards-grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .cert-card, .service-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cert-header, .service-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--accent-teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border-hairline);
+    }
+    .badge-gold {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border-color: rgba(182, 134, 44, 0.35);
+    }
+    .media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cert-card .media-slot {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-subtle);
+    }
+    .cert-card .media-slot img {
+      object-fit: contain;
+      cursor: zoom-in;
+      padding: 4px;
+    }
+    .photo-edit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    body.hide-photo-edit .photo-edit-bar {
+      display: none;
+    }
+    .btn-swap-photo, .btn-reset-photo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-swap-photo:hover {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+    .btn-reset-photo {
+      color: var(--text-muted);
+    }
+    .btn-reset-photo:hover {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #FCA5A5;
+    }
+    .caption-editor {
+      width: 100%;
+      min-height: 58px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--accent-teal);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .caption-editor:focus {
+      outline: 2px solid var(--accent-gold);
+      background: var(--bg-card);
+    }
+    body.hide-photo-edit .caption-editor {
+      display: none;
+    }
+    body:not(.hide-photo-edit) .photo-card.is-gallery-card .photo-caption {
+      display: none;
+    }
+    .service-card .media-slot {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--bg-subtle);
+    }
+    .service-card .media-slot img {
+      object-fit: contain;
+      cursor: zoom-in;
+      padding: 4px;
+    }
+    .slot-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(16, 42, 67, 0.72);
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+    .slot-nav-btn:hover { background: var(--accent-teal); }
+    .slot-nav-btn.prev { left: 8px; }
+    .slot-nav-btn.next { right: 8px; }
+    .slot-counter {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 42, 67, 0.76);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .mini-thumbs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .mini-thumb-btn {
+      width: 48px;
+      height: 36px;
+      padding: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.2s ease;
+    }
+    .mini-thumb-btn.active {
+      border-color: var(--accent-gold);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+    .mini-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+    .cert-list li::before {
+      content: "✦ ";
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       第 5 頁 & 第 6 頁：藝廊、篩選標籤與下載專區
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent-teal);
+      color: #fff;
+      border-color: var(--accent-teal);
+    }
+    html.high-contrast .filter-btn.active {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    body.mobile-preview-mode .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-thumb-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: zoom-in;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: block;
+    }
+    .photo-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .photo-thumb-btn:hover img {
+      transform: scale(1.04);
+    }
+    .photo-meta {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .auth-banner {
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(182, 134, 44, 0.45);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--text-primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+    .btn-download:hover {
+      background: var(--accent-teal);
+    }
+    html.high-contrast .btn-download {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    .btn-download-all {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-teal);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-download-all:hover {
+      filter: brightness(1.08);
+    }
+    html.high-contrast .btn-download-all {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* ==========================================================================
+       燈箱 (Lightbox)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 32, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-dialog {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      background: #0F172A;
+      display: block;
+    }
+    .lightbox-footer {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lightbox-close {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid-2 { grid-template-columns: 1fr; }
+      .letter-paper { padding: 22px 18px; }
+      .hero-box { padding: 22px 18px; }
+      .side-dots { display: none; }
+      .brand-text { display: none; }
+      .tool-btn .btn-label-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-stage" class="skip-link">跳至主要內容</a>
+  <div id="a11y-announcer" class="sr-only" aria-live="polite"></div>
+
+  <!-- 頂部無障礙與模式控制列 -->
+  <header class="topbar" role="banner">
+    <button type="button" class="brand" id="btn-brand-home" aria-label="返回首頁">
+      <span class="brand-mark" aria-hidden="true">晴</span>
+      <span class="brand-text">安得烈培鷹計畫｜宋晴天感恩作品集</span>
+    </button>
+
+    <div class="toolbar" role="toolbar" aria-label="無障礙與觀看模式工具列">
+      <button type="button" class="tool-btn" id="btn-tts" aria-pressed="false" title="語音朗讀本頁內容">
+        <span aria-hidden="true">🔊</span><span id="tts-label">朗讀本頁</span>
+      </button>
+      <button type="button" class="tool-btn" id="btn-font-size" title="切換字體大小（標準／大字／特大字）">
+        <span aria-hidden="true">🔠</span><span id="font-label">字體：標準</span>
+      </button>
+      <button type="button" class="tool-btn" id="btn-contrast" aria-pressed="false" title="切換高對比無障礙模式">
+        <span aria-hidden="true">👁️</span><span>高對比</span>
+      </button>
+      <button type="button" class="tool-btn" id="btn-view-mode" aria-pressed="false" title="切換電腦／手機觀看模式">
+        <span aria-hidden="true" id="view-icon">💻</span><span id="view-label">電腦模式</span>
+      </button>
+      <button type="button" class="tool-btn active" id="btn-edit-photos" aria-pressed="true" title="顯示或隱藏每張照片的抽換上傳按鈕">
+        <span aria-hidden="true">📷</span><span id="edit-photos-label">抽換照片：開</span>
+      </button>
+      <button type="button" class="tool-btn tool-btn-download" id="btn-topbar-download-all" title="一鍵下載全部授權照片">
+        <span aria-hidden="true">📥</span><span>一鍵下載全部照片</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 側邊分頁圓點 -->
+  <nav class="side-dots" aria-label="頁面快速導覽">
+    <button type="button" class="dot-btn" data-slide="0" data-label="1. 首頁總覽" aria-label="第 1 頁：首頁總覽" aria-current="true"></button>
+    <button type="button" class="dot-btn" data-slide="1" data-label="2. 感恩致謝函" aria-label="第 2 頁：感恩致謝函"></button>
+    <button type="button" class="dot-btn" data-slide="2" data-label="3. 專業證照與競賽" aria-label="第 3 頁：專業證照與競賽"></button>
+    <button type="button" class="dot-btn" data-slide="3" data-label="4. 公益服務" aria-label="第 4 頁：公益服務"></button>
+    <button type="button" class="dot-btn" data-slide="4" data-label="5. 生活側拍藝廊" aria-label="第 5 頁：生活側拍藝廊"></button>
+    <button type="button" class="dot-btn" data-slide="5" data-label="6. 照片下載區" aria-label="第 6 頁：照片下載區"></button>
+  </nav>
+
+  <!-- 主視窗舞台 -->
+  <div class="viewport-wrapper">
+    <main id="main-stage" class="slides-stage" tabindex="-1">
+      <div class="slides-track" id="slides-track">
+
+        <!-- =================================================================
+             第 1 頁：【首頁】感恩與導覽總覽
+             ================================================================= -->
+        <section class="slide" data-title="首頁：感恩與導覽總覽" aria-label="第 1 頁：首頁總覽">
+          <div class="slide-inner">
+            <div class="hero-box">
+              <div class="hero-content">
+                <span class="eyebrow">社團法人中華安得烈慈善協會 ‧ 培鷹計畫（大專組）</span>
+                <h1 class="section-title">感謝中華安德烈慈善協會 &amp;<br />志工夥伴與羅執行長的溫暖支持</h1>
+                <div class="hero-meta">獎（助）學金受獎人 ── 宋晴天（國立臺北護理健康大學 健康事業管理系）</div>
+                <p class="hero-welcome">
+                  誠摯感謝貴會與羅執行長的肯定與扶助，這份支持不僅減輕了家庭重擔，更成為我在醫療健康專業學習、公益志工服務與盲人棒球國際賽場上最堅實的後盾。請點選下方卡片，快速瀏覽我的感謝函、證照成果、服務足跡與授權照片下載專區。
+                </p>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                <div class="hero-portrait-wrap">
+                  <img id="hero-portrait-img" data-editable-key="hero-dome" src="./images/hero-dome.jpg" alt="受獎人宋晴天受邀於台鋼雄鷹臺北大巨蛋開場表演時身穿中華隊棒球衣的形象照" />
+                </div>
+                <div class="photo-edit-bar" data-edit-for="hero-dome"></div>
+              </div>
+            </div>
+
+            <div class="hub-grid" role="navigation" aria-label="首頁快速跳轉選單">
+              <button type="button" class="hub-card" data-goto="1">
+                <span class="hub-icon" aria-hidden="true">💌</span>
+                <span class="hub-title">給安得烈與羅執行長的感謝信</span>
+                <span class="hub-desc">誠摯分享獎助學金的妥善規劃與我「從受助者成為施助者」的承諾。</span>
+                <span class="hub-cta">前往閱讀 →</span>
+              </button>
+
+              <button type="button" class="hub-card" data-goto="2">
+                <span class="hub-icon" aria-hidden="true">📜</span>
+                <span class="hub-title">專業證照與學習成就</span>
+                <span class="hub-desc">EMT-1、BLS、照服員、傳統整復推拿、勤學書卷獎、WBSC 盲棒殿軍與卡牌競賽優等。</span>
+                <span class="hub-cta">查看認證 →</span>
+              </button>
+
+              <button type="button" class="hub-card" data-goto="3">
+                <span class="hub-icon" aria-hidden="true">🤝</span>
+                <span class="hub-title">公益服務與志工足跡</span>
+                <span class="hub-desc">視障協會行政與視力協助、世壯運運動防護、路跑支援與長照關懷教學。</span>
+                <span class="hub-cta">查看紀錄 →</span>
+              </button>
+
+              <button type="button" class="hub-card" data-goto="4">
+                <span class="hub-icon" aria-hidden="true">⚾</span>
+                <span class="hub-title">追夢足跡與生活側拍藝廊</span>
+                <span class="hub-desc">盲棒國手、競賽榮譽、公益志工、校園創作與證照圖庫，點擊可大圖檢視。</span>
+                <span class="hub-cta">瀏覽藝廊 →</span>
+              </button>
+
+              <button type="button" class="hub-card" data-goto="5">
+                <span class="hub-icon" aria-hidden="true">📥</span>
+                <span class="hub-title">協會專用照片原檔下載區</span>
+                <span class="hub-desc">全數授權協會用於成果報告與文宣報導，支援單張與一鍵打包下載。</span>
+                <span class="hub-cta">前往下載 →</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             第 2 頁：【感謝專頁】致中華安得烈慈善協會與羅執行長的一封信
+             ================================================================= -->
+        <section class="slide" data-title="致中華安得烈慈善協會與羅執行長的一封信" aria-label="第 2 頁：感恩致謝函">
+          <div class="slide-inner">
+            <span class="eyebrow" style="margin-bottom:6px;padding:4px 12px;">01 ‧ 感恩致謝</span>
+            <h2 class="section-title" style="margin-bottom:8px;font-size:clamp(1.45rem,2.4vw,1.95rem);">致中華安得烈慈善協會與羅執行長的一封信</h2>
+
+            <article class="letter-paper">
+              <div class="letter-salutation">敬愛的 羅執行長與中華安得烈慈善協會審查團隊 平安：</div>
+              <div class="letter-body">
+                <p>
+                  誠摯感謝貴會與羅執行長的肯定與支持！這份獎（助）學金對我而言，不僅是求學路上的重要助力，更是一份與我並肩前行的溫暖信任。雖然面對視覺上的限制，但我始終相信生命充滿無限可能，保持樂觀向前的步調，將每一次挑戰都化為成長的養分。
+                </p>
+                <p>
+                  我已將這份珍貴的資源妥善規劃，逐步轉化為精進專業與擴大助人能量的三個核心行動：
+                </p>
+
+                <div class="letter-pillars">
+                  <div class="pillar-item">
+                    <strong>1. 視覺輔具逐步建置與無障礙科技應用</strong>
+                    <span>已先添購適合現有視力的特製眼鏡與基礎隨身學習設備，後續也將視需求逐步完善各項數位與生活輔具，持續深化輔具應用並投入無障礙工具的發想與開發，打破資訊與閱讀的藩籬。</span>
+                  </div>
+                  <div class="pillar-item">
+                    <strong>2. 急救防護實戰與進階證照精進</strong>
+                    <span>善用已考取的衛福部 EMT-1（初級救護技術員）與勞動部專業證照，實際投入公益身障運動賽事擔任場邊急救站救護人員；同時規劃持續進修高階醫療與防護認證，強化醫事照護實務。</span>
+                  </div>
+                  <div class="pillar-item">
+                    <strong>3. 深耕社區健康促進與同儕賦權</strong>
+                    <span>結合健康事業管理所學與實務專長，持續前往長照機構關懷長輩，並開辦公益推拿按摩教學，輔導視障夥伴取得國家證照，讓大家都能靠一技之長自信自立。</span>
+                  </div>
+                </div>
+
+                <p>
+                  「自己淋過雨，更想為他人撐一把傘。」樂觀與助人是我生活的核心日常。未來我將繼續帶著這份陽光與專業前行，把來自安得烈的善意化為實質行動，與貴會一同將愛與希望傳遞給更多需要的人！
+                </p>
+              </div>
+              <div class="letter-signoff">
+                敬祝 平安順心、會務昌隆<br />
+                國立臺北護理健康大學 健康事業管理系 宋晴天 敬上
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             第 3 頁：【我的證照】專業技能與多元認證展示
+             ================================================================= -->
+        <section class="slide" data-title="專業技能與多元認證展示" aria-label="第 3 頁：專業證照">
+          <div class="slide-inner">
+            <span class="eyebrow">02 ‧ 專業認證</span>
+            <h2 class="section-title">專業技能與多元認證展示</h2>
+            <p class="section-lead">結合醫事急救、傳統整復保健與資訊管理能力，建立跨領域的助人專業；其中 EMT-1 與 AI 視覺行銷認證更是在暑期國家隊集訓之餘，善用時間自主研習取得。（點選「照片下載區」可取得高畫質認證佐證圖檔）</p>
+
+            <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--accent-teal);margin:6px 0 14px;display:flex;align-items:center;gap:8px;">
+              <span aria-hidden="true">📜</span><span>一、專業證照與訓練認證</span>
+            </h3>
+            <div class="cards-grid-2" style="margin-bottom:28px;">
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>國家技術士專業認證</h3>
+                  <span class="badge-pill">勞動部認證</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-tech-digital" alt="勞動部四合一國家技術士數位證明" />
+                </div>
+                <ul class="cert-list">
+                  <li>民俗調理業傳統整復推拿技術士（單一級）</li>
+                  <li>照顧服務員技術士（單一級）</li>
+                  <li>按摩技術士（丙級）</li>
+                  <li>陶瓷石膏模技術士（丙級）</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>醫療與急救防護</h3>
+                  <span class="badge-pill">醫護急救</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-medical" alt="醫療與急救防護相關證照展示圖" />
+                </div>
+                <ul class="cert-list">
+                  <li>衛生福利部 EMT-1 初級救護技術員（第二級，2026/08/12 生效 ‧ 暑期球隊集訓之餘自主研習取得）</li>
+                  <li>BLS 基本救命術證照</li>
+                  <li>美國外科醫學會 STOP THE BLEED® 止血救命術完訓證書（2026/06/24，國北護 USR 計畫授證）</li>
+                  <li>中華民國技術士 ── 照顧服務員（單一級，勞動部，2025/09/14 生效）</li>
+                  <li>財團法人醫學研究倫理基金會 ── 研究倫理教育訓練（II）9 小時及格證明（2026/10/22，國北護主辦）</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>傳統整復與保健</h3>
+                  <span class="badge-pill">經絡保健</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-massage" alt="傳統整復推拿與保健相關證照展示圖" />
+                </div>
+                <ul class="cert-list">
+                  <li>勞動部勞動力發展署 ── 民俗調理業傳統整復推拿技術士（單一級，2026/08/07 生效）</li>
+                  <li>丙級按摩技術士證</li>
+                  <li>芳香精油保健師證照（芳香按摩）</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>資訊與語言能力</h3>
+                  <span class="badge-pill">數位語言</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-info" alt="資訊與專業英語認證展示圖" />
+                </div>
+                <ul class="cert-list">
+                  <li>PVQC 專業英文詞彙能力國際認證 ── Hospitality &amp; Tourism（Specialist-Tier Two，GLAD，2025/12/26 生效）</li>
+                  <li>TQC-OA 中文輸入（注音）── 進階級（CSF 中華民國電腦技能基金會，2025/10/01 生效）</li>
+                  <li>中山醫學大學 ── AI 視覺行銷與影音創作班結訓證書（2026/07/26 ‧ 暑期球隊集訓之餘自主研習取得）</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>同儕支持與自立生活</h3>
+                  <span class="badge-pill">同儕支持</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-peer" alt="財團法人老五老基金會 同儕支持員職前訓練課程結業證明" />
+                </div>
+                <ul class="cert-list">
+                  <li>財團法人老五老基金會 ── 同儕支持員職前訓練課程結業證明（18 小時，2025/07/04 結訓，老五老欣同字第 1140011 號）</li>
+                </ul>
+              </article>
+            </div>
+
+            <h3 style="font-family:var(--font-serif);font-size:1.25rem;color:var(--accent-gold);margin:8px 0 14px;display:flex;align-items:center;gap:8px;">
+              <span aria-hidden="true">🏆</span><span>二、競賽得獎與學業榮譽</span>
+            </h3>
+            <div class="cards-grid-2">
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>創意卡牌設計競賽 ── 優等</h3>
+                  <span class="badge-pill badge-gold">全國競賽</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-cards-award" alt="2026 全國全人健康創意卡牌設計競賽得獎名單公告" />
+                </div>
+                <ul class="cert-list">
+                  <li>國立臺北護理健康大學 2026 全國全人健康「創意卡牌設計」競賽《哩嘛幫幫盲-小小急救特攻隊》── 優等</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>2026 捷運盃黑客松競賽</h3>
+                  <span class="badge-pill badge-gold">創新應用</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-honor" alt="2026 捷運盃黑客松參賽感謝證明" />
+                </div>
+                <ul class="cert-list">
+                  <li>2026 第 6 屆捷運盃黑客松創新應用競賽《哩嘛幫幫盲》參賽感謝證明</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>國際盲人棒球國家代表隊榮譽</h3>
+                  <span class="badge-pill badge-gold">國際賽事</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-wbsc-roster" alt="WBSC 2026 盲人棒球國際盃世界第四名與國手名冊" />
+                </div>
+                <ul class="cert-list">
+                  <li>世界棒壘球總會（WBSC）2026 盲人棒球國際盃 ── 第四名（殿軍）暨國家代表隊當選（77 號）</li>
+                  <li>中華民國身障棒壘球協會 115 年美式盲人棒球推廣計畫 ── 冠軍</li>
+                </ul>
+              </article>
+
+              <article class="card cert-card">
+                <div class="cert-header">
+                  <h3>國立臺北護理健康大學 勤學書卷獎</h3>
+                  <span class="badge-pill badge-gold">學業榮譽</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="cert-scholarship" alt="國立臺北護理健康大學勤學書卷獎獎狀" />
+                </div>
+                <ul class="cert-list">
+                  <li>國立臺北護理健康大學 勤學書卷獎（114 學年度總平均 91.70 分，班排第 2 名）</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             第 4 頁：【我的服務】公益回饋與志工紀錄
+             ================================================================= -->
+        <section class="slide" data-title="公益回饋與志工紀錄" aria-label="第 4 頁：公益服務">
+          <div class="slide-inner">
+            <span class="eyebrow">03 ‧ 公益回饋</span>
+            <h2 class="section-title">公益回饋與志工紀錄</h2>
+            <p class="section-lead">將所學的醫護與推拿專業帶入醫院、國際賽事與社區長照，每一項服務皆有正式認證紀錄。</p>
+
+            <div class="cards-grid-2">
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>視障同儕支持與行政服務</h3>
+                  <span class="badge-pill badge-gold">247 小時</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-assoc" alt="新北市視障協會土城醫院摩力充電站服務現場" />
+                </div>
+                <p>於社團法人新北市視障協會（土城醫院摩力充電站）擔任行政志工與視力協助員（115 年 6 月 85 小時＋7、8 月 162 小時），協助視障按摩師與公益推廣。</p>
+              </article>
+
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>115 上學期視障協會行政與調度服務</h3>
+                  <span class="badge-pill badge-gold">208 小時</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-assoc-115" alt="社團法人新北市視障協會 115 學年度 09-11 月 208 小時服務證明" />
+                </div>
+                <p>115 年 9 至 11 月（共計 26 日）於社團法人新北市視障協會（土城醫院摩力充電站）擔任行政志工、職場人力協助員與派遣調度庶務。</p>
+              </article>
+
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>國際賽事運動防護服務</h3>
+                  <span class="badge-pill badge-gold">80 小時</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-wmg" alt="2025 雙北世界壯年運動會運動防護服務" />
+                </div>
+                <p>於 2025 雙北世界壯年運動會（世壯運）期間，為各國選手與裁判提供運動按摩、肌群放鬆與經絡保健服務。</p>
+              </article>
+
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>路跑體育賽事現場支援</h3>
+                  <span class="badge-pill badge-gold">5 小時／場</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-run" alt="最強市民飆 5K 挑戰賽志工支援現場" />
+                </div>
+                <p>參與兩場《最強市民飆 5K－新北市 5000 公尺挑戰賽》（115/01/14 5 小時、115/02/04 5 小時）擔任現場支援與跑者舒緩志工，協助賽後肌群照護。</p>
+              </article>
+
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>長照機構關懷與按摩公益服務</h3>
+                  <span class="badge-pill">長期公益</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-rainbow-group" alt="台北市彩虹心服務協會於新北市達運長照機構公益關懷合照" />
+                </div>
+                <p>隨台北市彩虹心服務協會前往新北市達運等長照機構，以歡唱陪伴與專業按摩服務長輩，同時持續提供長照調理實作與陪伴關懷。</p>
+              </article>
+
+              <article class="card service-card">
+                <div class="service-header">
+                  <h3>生命教育推廣與弱勢技能教學</h3>
+                  <span class="badge-pill">長期公益</span>
+                </div>
+                <div class="media-slot">
+                  <img data-photo-key="srv-public-alliance" alt="社團法人台灣公益聯盟生命力講師培訓班" />
+                </div>
+                <p>參與台灣公益聯盟生命力講師培訓與生命教育推廣，並無償指導視障夥伴學習按摩推拿技術與考取國家證照。</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             第 5 頁：【我的照片】追夢足跡與生活側拍藝廊
+             ================================================================= -->
+        <section class="slide" data-title="追夢足跡與生活側拍藝廊" aria-label="第 5 頁：生活側拍藝廊">
+          <div class="slide-inner">
+            <span class="eyebrow">04 ‧ 追夢足跡</span>
+            <h2 class="section-title">追夢足跡與生活側拍藝廊</h2>
+            <p class="section-lead">依主題篩選瀏覽生活、訓練與公益活動實拍紀錄，點擊任一張照片可開啟大圖檢視完整圖說。</p>
+
+            <div class="filter-bar" role="tablist" aria-label="照片分類篩選">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部照片</button>
+              <button type="button" class="filter-btn" data-filter="baseball" role="tab" aria-selected="false">盲棒國手訓練</button>
+              <button type="button" class="filter-btn" data-filter="volunteer" role="tab" aria-selected="false">公益志工服務</button>
+              <button type="button" class="filter-btn" data-filter="campus" role="tab" aria-selected="false">校園生活與創作</button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             第 6 頁：【照片下載專區】提供安得烈慈善協會利用之授權圖庫
+             ================================================================= -->
+        <section class="slide" data-title="協會專用照片原檔下載區" aria-label="第 6 頁：照片下載專區">
+          <div class="slide-inner">
+            <span class="eyebrow">05 ‧ 協會專用圖庫</span>
+            <h2 class="section-title">照片下載專區（授權安得烈慈善協會使用）</h2>
+
+            <div class="auth-banner">
+              <div>
+                <strong>📜 授權聲明：</strong>
+                <span>本區照片全數授權「社團法人中華安得烈慈善協會」用於公益報導、成果報告及文宣推廣使用。</span>
+              </div>
+              <button type="button" class="btn-download-all" id="btn-download-all">
+                📦 一鍵打包下載全部照片
+              </button>
+            </div>
+
+            <div class="gallery-grid" id="download-grid"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 底部固定快捷導覽列 -->
+  <footer class="bottom-nav" role="navigation" aria-label="上下頁與首頁快捷列">
+    <div class="nav-group">
+      <button type="button" class="nav-btn" id="btn-prev">← 上一頁</button>
+      <button type="button" class="nav-btn" id="btn-home">🏠 返回首頁</button>
+    </div>
+    <div class="page-indicator" id="page-indicator" aria-live="polite">第 1 / 6 頁</div>
+    <div class="nav-group">
+      <button type="button" class="nav-btn primary" id="btn-next">下一頁 →</button>
+    </div>
+  </footer>
+
+  <!-- 大圖燈箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      <div class="lightbox-footer">
+        <div>
+          <h3 id="lightbox-title" style="margin-bottom:4px;"></h3>
+          <p id="lightbox-caption" style="font-size:0.92rem;color:var(--text-secondary);"></p>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close">✕ 關閉檢視</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       【替換真實照片設定區】
+       說明：請將您的真實照片（JPG / PNG）放入同資料夾下的 `images/` 目錄中，
+       並將下方 `src` 改成真實檔案路徑（例如 `./images/photo-01.jpg`）。
+       若該檔案尚未放入，系統會自動顯示內建的醫事高質感向量圖，且同樣支援下載！
+       ======================================================================== */
+    const PHOTO_DATA = [
+      {
+        id: "photo-01",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "受邀於台鋼雄鷹臺北大巨蛋開場表演",
+        caption: "中華盲人棒球代表隊受台鋼雄鷹邀請，登上臺北大巨蛋進行開場表演的珍貴紀錄。",
+        // 替換真實照片路徑範例： "./images/photo-01.jpg"
+        src: "./images/photo-01.jpg",
+        fileName: "宋晴天_01_台鋼雄鷹臺北大巨蛋開場表演.jpg",
+        accent: "#1B6B7A",
+        icon: "⚾"
+      },
+      {
+        id: "photo-02",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "盲人棒球國際賽事出賽與團隊合影",
+        caption: "與國家隊隊友並肩作戰，感謝安得烈獎助學金支持裝備與訓練開銷。",
+        src: "./images/photo-02.jpg",
+        fileName: "宋晴天_02_盲棒賽事團隊合影.png",
+        accent: "#102A43",
+        icon: "🏆"
+      },
+      {
+        id: "photo-03",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "2025 雙北世界壯年運動會運動防護服務",
+        caption: "於世壯運期間累積 80 小時服務，為各國選手與裁判提供運動按摩與肌群放鬆。",
+        src: "./images/photo-03.jpg",
+        fileName: "宋晴天_03_世壯運運動防護服務.png",
+        accent: "#B6862C",
+        icon: "🩺"
+      },
+      {
+        id: "photo-04",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "土城醫院摩力充電站行政與視力協助志工",
+        caption: "於新北市視障協會累積 247 小時志工服務，協助視障按摩師與公益推廣。",
+        src: "./images/photo-04.jpg",
+        fileName: "宋晴天_04_新北市視障協會志工服務.png",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "photo-05",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "2025 臺北馬拉松志工榮譽證書",
+        caption: "擔任 2025 臺北馬拉松（Taipei Marathon）賽事志工之正式榮譽證書。",
+        src: "./images/photo-05.jpg",
+        fileName: "宋晴天_05_2025臺北馬拉松志工榮譽證書.jpg",
+        accent: "#2B6CB0",
+        icon: "🏃"
+      },
+      {
+        id: "photo-06",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "長照機構關懷與視障夥伴技能教學",
+        caption: "定期陪伴長照機構長者，並無償指導視障夥伴學習按摩推拿技術與考照。",
+        src: "./images/photo-06.jpg",
+        fileName: "宋晴天_06_長照關懷與技能教學.png",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "photo-07",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "醫事專業白袍形象照 ＆ 國北護學習紀錄",
+        caption: "就讀健康事業管理系並保持總平均 91.70 分，結合醫事照護專業與盲用數位輔具持續精進。",
+        src: "./images/photo-07.jpg",
+        fileName: "宋晴天_07_國北護校園與證照學習.png",
+        accent: "#102A43",
+        icon: "🎓"
+      },
+      {
+        id: "photo-08",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "非視覺繪畫創作與觸覺藝術探索",
+        caption: "以觸覺與心靈感受色彩與線條，展現視障者多元豐富的生命創作力。",
+        src: "./images/photo-08.jpg",
+        fileName: "宋晴天_08_非視覺繪畫創作.png",
+        accent: "#1B6B7A",
+        icon: "🎨"
+      },
+      {
+        id: "cert-peer",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "同儕支持員職前訓練課程結業證明",
+        caption: "財團法人老五老基金會同儕支持員職前訓練 18 小時結業證明（2025/07/04）。",
+        src: "./images/cert-peer.jpg",
+        fileName: "宋晴天_同儕支持員職前訓練結業證明.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "cert-tech-digital",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "勞動部技術士四合一數位證明",
+        caption: "涵蓋傳統整復推拿、照顧服務員、按摩與陶瓷石膏模四張國家技術士證。",
+        src: "./images/cert-tech-digital.jpg",
+        fileName: "宋晴天_勞動部四合一數位證明.jpg",
+        accent: "#102A43",
+        icon: "📜"
+      },
+      {
+        id: "cert-tech-tuina",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "民俗調理業傳統整復推拿技術士（單一級）",
+        caption: "勞動部勞動力發展署核發之傳統整復推拿單一級國家技術士證。",
+        src: "./images/cert-tech-tuina.jpg",
+        fileName: "宋晴天_傳統整復推拿單一級技術士證.jpg",
+        accent: "#1B6B7A",
+        icon: "🤲"
+      },
+      {
+        id: "cert-tech-caregiver",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "照顧服務員技術士（單一級）",
+        caption: "勞動部核發之中華民國照顧服務員單一級技術士證。",
+        src: "./images/cert-tech-caregiver.jpg",
+        fileName: "宋晴天_照顧服務員單一級技術士證.jpg",
+        accent: "#1B6B7A",
+        icon: "🩺"
+      },
+      {
+        id: "cert-tech-massage",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "按摩技術士（丙級）",
+        caption: "勞動部核發之中華民國丙級按摩技術士證。",
+        src: "./images/cert-tech-massage.jpg",
+        fileName: "宋晴天_按摩丙級技術士證.jpg",
+        accent: "#102A43",
+        icon: "💆"
+      },
+      {
+        id: "cert-tech-ceramic",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "陶瓷石膏模技術士（丙級）",
+        caption: "勞動部核發之中華民國丙級陶瓷石膏模技術士證。",
+        src: "./images/cert-tech-ceramic.jpg",
+        fileName: "宋晴天_陶瓷石膏模丙級技術士證.jpg",
+        accent: "#B6862C",
+        icon: "🏺"
+      },
+      {
+        id: "cert-emt1",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "衛生福利部 EMT-1 初級救護技術員證書",
+        caption: "初級救護技術員（EMT-1）正式合格證書，實際投入身障運動賽事場邊急救應用。",
+        src: "./images/cert-emt1.jpg",
+        fileName: "宋晴天_EMT-1初級救護技術員證書.jpg",
+        accent: "#1B6B7A",
+        icon: "🚑"
+      },
+      {
+        id: "cert-stb",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "STOP THE BLEED® 止血救命術完訓證書",
+        caption: "美國外科醫學會（ACS）授權、國北護健康科技學院 USR 計畫授證（2026/06/24）。",
+        src: "./images/cert-stb.jpg",
+        fileName: "宋晴天_STOP_THE_BLEED止血救命術證書.jpg",
+        accent: "#1B6B7A",
+        icon: "🩹"
+      },
+      {
+        id: "cert-irb-9h",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "研究倫理教育訓練（II）9 小時及格證明",
+        caption: "國北護主辦、財團法人醫學研究倫理基金會協辦，涵蓋醫療 AI 倫理與 IRB 審查（2026/10/22）。",
+        src: "./images/cert-irb-9h.jpg",
+        fileName: "宋晴天_研究倫理教育訓練9小時證明.jpg",
+        accent: "#102A43",
+        icon: "🩺"
+      },
+      {
+        id: "cert-info",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "PVQC 專業英文詞彙能力國際認證",
+        caption: "GLAD PVQC Hospitality & Tourism（Specialist-Tier Two）國際認證。",
+        src: "./images/cert-info.png",
+        fileName: "宋晴天_PVQC專業英文詞彙能力認證.png",
+        accent: "#2B6CB0",
+        icon: "🌐"
+      },
+      {
+        id: "cert-tqc",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "TQC-OA 中文輸入進階級技能認證",
+        caption: "中華民國電腦技能基金會（CSF）核發之中文輸入進階級證照。",
+        src: "./images/cert-tqc.png",
+        fileName: "宋晴天_TQC中文輸入技能認證.png",
+        accent: "#2B6CB0",
+        icon: "⌨️"
+      },
+      {
+        id: "cert-ai",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "中山醫大 AI 視覺行銷與影音創作班結訓證書",
+        caption: "2026 年完成中山醫學大學 AI 視覺行銷與影音創作班專業培訓。",
+        src: "./images/cert-ai.png",
+        fileName: "宋晴天_中山醫大AI視覺行銷結訓證書.png",
+        accent: "#102A43",
+        icon: "🤖"
+      },
+      {
+        id: "cert-honor",
+        category: "competition",
+        categoryLabel: "競賽得獎與榮譽",
+        title: "2026 捷運盃黑客松《哩嘛幫幫盲》參賽證明",
+        caption: "結合無障礙與急救創意參加 2026 捷運盃黑客松競賽。",
+        src: "./images/cert-honor.jpg",
+        fileName: "宋晴天_2026捷運盃黑客松參賽證明.jpg",
+        accent: "#B6862C",
+        icon: "🏅"
+      },
+      {
+        id: "cert-scholarship",
+        category: "competition",
+        categoryLabel: "競賽得獎與榮譽",
+        title: "國立臺北護理健康大學 勤學書卷獎獎狀",
+        caption: "114 學年度第二學期學業成績優異榮獲勤學書卷獎（(1151)北護學務證字第 14648 號）。",
+        src: "./images/cert-scholarship.png",
+        fileName: "宋晴天_國北護勤學書卷獎獎狀.png",
+        accent: "#B6862C",
+        icon: "🎓"
+      },
+      {
+        id: "cert-cards-award",
+        category: "competition",
+        categoryLabel: "競賽得獎與榮譽",
+        title: "2026 全國全人健康「創意卡牌設計」競賽 優等公告",
+        caption: "團隊《哩嘛幫幫盲》作品《小小急救特攻隊》榮獲優等官方得獎名單公告。",
+        src: "./images/cert-cards-award.jpg",
+        fileName: "宋晴天_2026創意卡牌設計競賽優等公告.jpg",
+        accent: "#B6862C",
+        icon: "🏆"
+      },
+      {
+        id: "cert-wbsc-roster",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "2026 WBSC 盲棒國際盃 世界殿軍與 77 號國手名冊",
+        caption: "中華台北世界第四名最終名次榜與 77 號宋晴天選手登錄名冊對照。",
+        src: "./images/cert-wbsc-roster.png",
+        fileName: "宋晴天_WBSC世界第四名與國手名冊.png",
+        accent: "#1B6B7A",
+        icon: "⚾"
+      },
+      {
+        id: "cert-wbsc-official",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "2026 WBSC 盲棒國際盃 國手兼防護員正式公文",
+        caption: "入選 2026 WBSC 盲人棒球國際盃國家代表隊選手兼防護員正式公假函。",
+        src: "./images/cert-wbsc-official.jpg",
+        fileName: "宋晴天_WBSC國手兼防護員正式公假函.jpg",
+        accent: "#102A43",
+        icon: "📄"
+      },
+      {
+        id: "comp-beep-champ",
+        category: "competition",
+        categoryLabel: "競賽得獎與榮譽",
+        title: "115 年美式盲人棒球推廣計畫 冠軍獎盃與金牌",
+        caption: "社團法人中華民國身障棒壘球協會主辦 115 年美式盲人棒球推廣計畫冠軍獎盃與金牌留影。",
+        src: "./images/comp-beep-champ.jpg",
+        fileName: "宋晴天_115年美式盲人棒球推廣計畫冠軍.jpg",
+        accent: "#B6862C",
+        icon: "🏆"
+      },
+      {
+        id: "cert-tuina-c80",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "傳統整復推拿 C 班 80 小時結訓證書",
+        caption: "完成傳統整復推拿 C 班 80 小時專業實務訓練。",
+        src: "./images/cert-tuina-c80.jpg",
+        fileName: "宋晴天_傳統整復推拿C班80小時結訓證書.jpg",
+        accent: "#102A43",
+        icon: "🤲"
+      },
+      {
+        id: "cert-tuina-110",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "傳統整復推拿 110 小時結訓證書",
+        caption: "完成傳統整復推拿 110 小時進階培訓課程。",
+        src: "./images/cert-tuina-110.jpg",
+        fileName: "宋晴天_傳統整復推拿110小時結訓證書.jpg",
+        accent: "#102A43",
+        icon: "🤲"
+      },
+      {
+        id: "cert-wellness-1060",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "養生舒壓技能班 1060 小時結訓證書",
+        caption: "完成 1060 小時完整養生舒壓技能培訓。",
+        src: "./images/cert-wellness-1060.jpg",
+        fileName: "宋晴天_養生舒壓技能班1060小時結訓證書.jpg",
+        accent: "#1B6B7A",
+        icon: "🌿"
+      },
+      {
+        id: "cert-pediatric",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "小兒推拿專業研習證明",
+        caption: "完成小兒推拿專業保健研習訓練。",
+        src: "./images/cert-pediatric.jpg",
+        fileName: "宋晴天_小兒推拿專業研習證明.jpg",
+        accent: "#8C5E1A",
+        icon: "👶"
+      },
+      {
+        id: "cert-taoyuan-8h",
+        category: "cert",
+        categoryLabel: "國家證照證明",
+        title: "桃園視障按摩師服務品質研習證明",
+        caption: "完成 8 小時視障按摩師服務品質精進研習。",
+        src: "./images/cert-taoyuan-8h.jpg",
+        fileName: "宋晴天_桃園視障按摩師服務品質研習.jpg",
+        accent: "#1B6B7A",
+        icon: "✨"
+      },
+      {
+        id: "srv-assoc",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "新北市視障協會行政志工服務證明",
+        caption: "於社團法人新北市視障協會擔任行政志工與視力協助服務之正式證明。",
+        src: "./images/srv-assoc.jpg",
+        fileName: "宋晴天_新北市視障協會行政志工證明.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "srv-vol-july",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "7 月視障同儕支持與志工服務證明",
+        caption: "土城醫院摩力充電站及協會志工服務紀錄。",
+        src: "./images/srv-vol-july.jpg",
+        fileName: "宋晴天_七月志工服務證明.jpg",
+        accent: "#1B6B7A",
+        icon: "📋"
+      },
+      {
+        id: "srv-vol-78",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "7-8 月視障協會志工服務證明",
+        caption: "暑假期間連續投入 162 小時志工服務之正式證明。",
+        src: "./images/srv-vol-78.jpg",
+        fileName: "宋晴天_7-8月志工服務證明.jpg",
+        accent: "#1B6B7A",
+        icon: "📋"
+      },
+      {
+        id: "srv-vol-6h",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "公益志工六小時服務證明",
+        caption: "社區與公益活動志工服務證明。",
+        src: "./images/srv-vol-6h.jpg",
+        fileName: "宋晴天_志工六小時服務證明.jpg",
+        accent: "#2B6CB0",
+        icon: "💛"
+      },
+      {
+        id: "srv-run-17",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "《最強市民飆 5K 挑戰賽》115/01/14 志工證書",
+        caption: "115 年 1 月 14 日參加《最強市民飆 5K－新北市 5000 公尺挑戰賽》志工服務證明（5 小時）。",
+        src: "./images/srv-run-5k.jpg",
+        fileName: "宋晴天_最強市民飆5K志工證書_1150114.jpg",
+        accent: "#2B6CB0",
+        icon: "🏃"
+      },
+      {
+        id: "srv-run-5k-0204",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "《最強市民飆 5K 挑戰賽》115/02/04 志工證書",
+        caption: "115 年 2 月 4 日參加《最強市民飆 5K－新北市 5000 公尺挑戰賽》志工服務證明（5 小時）。",
+        src: "./images/srv-run-5k-0204.jpg",
+        fileName: "宋晴天_最強市民飆5K志工證書_1150204.jpg",
+        accent: "#2B6CB0",
+        icon: "🏃"
+      },
+      {
+        id: "srv-public-alliance",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "社團法人台灣公益聯盟 生命力講師培訓班",
+        caption: "生命力講師培訓班成果發表與生命教育推廣簡報紀錄。",
+        src: "./images/srv-public-alliance.jpg",
+        fileName: "宋晴天_台灣公益聯盟生命力講師培訓.jpg",
+        accent: "#1B6B7A",
+        icon: "🕊️"
+      },
+      {
+        id: "srv-assoc-115",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "115 上學期新北市視障協會 208 小時服務證明",
+        caption: "115 年 9–11 月（26 日）於土城醫院摩力充電站擔任行政志工、職場人力協助與調度庶務。",
+        src: "./images/srv-assoc-115.jpg",
+        fileName: "宋晴天_115上新北市視障協會208小時服務證明.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "srv-rainbow-group",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "台北市彩虹心服務協會 長照機構公益合照",
+        caption: "115 年 7 月 30 日於新北市達運長照機構，與彩虹心服務協會團隊及長輩歡唱按摩合影。",
+        src: "./images/srv-rainbow-group.png",
+        fileName: "宋晴天_彩虹心長照機構公益合照.png",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "srv-rainbow-post",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "台北市彩虹心服務協會 長照服務活動紀實",
+        caption: "115 年 7 月 30 日新北市達運長照機構 2 小時歡唱陪伴與視障按摩公益服務紀錄。",
+        src: "./images/srv-rainbow-post.png",
+        fileName: "宋晴天_彩虹心長照機構活動紀實.png",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "srv-baseball-emt",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "2026 秋季盃全國盲人棒球錦標賽 醫護組場邊急救",
+        caption: "身兼醫護組救護人員於盲人棒球錦標賽場邊值勤，提供選手即時急救與運動防護。",
+        src: "./images/srv-baseball-emt.jpg",
+        fileName: "宋晴天_2026盲棒錦標賽醫護組場邊急救.jpg",
+        accent: "#1B6B7A",
+        icon: "🚑"
+      },
+      {
+        id: "srv-tucheng-opening",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "新北市立土城醫院 視障按摩小站開幕記者會",
+        caption: "於新北市立土城醫院視障按摩小站開幕記者會，與活動代言人香蕉哥哥合影。",
+        src: "./images/srv-tucheng-opening.jpg",
+        fileName: "宋晴天_土城醫院視障按摩小站開幕.jpg",
+        accent: "#B6862C",
+        icon: "🤝"
+      },
+      {
+        id: "srv-cathay-advocacy",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "國泰綜合醫院「圓滿人生我自主」公益宣導",
+        caption: "參與國泰綜合醫院器官捐贈、安寧緩和與預立醫療決定健保卡註記公益宣導。",
+        src: "./images/srv-cathay-advocacy.jpg",
+        fileName: "宋晴天_國泰醫院預立醫療公益宣導.jpg",
+        accent: "#1B6B7A",
+        icon: "🏥"
+      },
+      {
+        id: "srv-outdoor-massage",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "臺北市政府前廣場「摩力充電站」戶外公益服務",
+        caption: "於臺北市政府前廣場公益攤位提供肩頸舒緩按摩服務。",
+        src: "./images/srv-outdoor-massage.jpg",
+        fileName: "宋晴天_市府廣場摩力充電站公益服務.jpg",
+        accent: "#1B6B7A",
+        icon: "🤲"
+      },
+      {
+        id: "teach-massage-1",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "輔導視障夥伴學習按摩推拿與考照教學（一）",
+        caption: "「授課中」無償指導視障夥伴按摩推拿實務與國家證照考照技巧。",
+        src: "./images/teach-massage-1.jpg",
+        fileName: "宋晴天_視障夥伴按摩教學現場_01.jpg",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "teach-massage-2",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "輔導視障夥伴學習按摩推拿與考照教學（二）",
+        caption: "一對一示範手部推拿與經絡調理動作，協助同儕精進技術。",
+        src: "./images/teach-massage-2.jpg",
+        fileName: "宋晴天_視障夥伴按摩教學現場_02.jpg",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "teach-massage-3",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "輔導視障夥伴學習按摩推拿與考照教學（三）",
+        caption: "視障按摩推廣教學教室全覽，陪伴夥伴以一技之長自信自立。",
+        src: "./images/teach-massage-3.jpg",
+        fileName: "宋晴天_視障夥伴按摩教學現場_03.jpg",
+        accent: "#8C5E1A",
+        icon: "💛"
+      },
+      {
+        id: "life-lecturer-reel",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "台灣公益聯盟 生命力講師培訓課程專訪",
+        caption: "「我們不只是需要被幫⋯⋯」參與台灣公益聯盟生命力講師培訓與影音專訪。",
+        src: "./images/life-lecturer-reel.jpg",
+        fileName: "宋晴天_台灣公益聯盟生命力講師專訪.jpg",
+        accent: "#1B6B7A",
+        icon: "🎙️"
+      },
+      {
+        id: "comp-beep-champ-combo",
+        category: "competition",
+        categoryLabel: "競賽得獎與榮譽",
+        title: "115 年美式盲人棒球推廣計畫 冠軍獎狀與獎盃",
+        caption: "所屬夜魔俠盲人棒球隊榮獲冠軍之參賽暨獲獎證明與獎盃金牌雙拼紀錄。",
+        src: "./images/comp-beep-champ-combo.png",
+        fileName: "宋晴天_115美式盲棒冠軍獎狀與獎盃.png",
+        accent: "#B6862C",
+        icon: "🏆"
+      },
+      {
+        id: "baseball-training",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "盲人棒球戴眼罩打擊訓練實況",
+        caption: "配戴眼罩於球場接受教練指導打擊站位與揮棒練習。",
+        src: "./images/baseball-training.jpg",
+        fileName: "宋晴天_盲人棒球打擊訓練現場.jpg",
+        accent: "#1B6B7A",
+        icon: "⚾"
+      },
+      {
+        id: "run-sc-marathon-1",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "2026 渣打臺北公益馬拉松 視障跑者完賽（一）",
+        caption: "編號 772 晴天參加 2026 渣打臺北公益馬拉松，佩戴完賽獎牌與毛巾留影。",
+        src: "./images/run-sc-marathon-1.jpg",
+        fileName: "宋晴天_2026渣打公益馬拉松完賽_01.jpg",
+        accent: "#2B6CB0",
+        icon: "🏃"
+      },
+      {
+        id: "run-sc-marathon-2",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "2026 渣打臺北公益馬拉松 視障跑者完賽（二）",
+        caption: "2026 渣打臺北公益馬拉松完賽後高舉「Together, We Run Further」毛巾合影。",
+        src: "./images/run-sc-marathon-2.jpg",
+        fileName: "宋晴天_2026渣打公益馬拉松完賽_02.jpg",
+        accent: "#2B6CB0",
+        icon: "🏃"
+      },
+      {
+        id: "run-sc-marathon-3",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "2026 渣打臺北公益馬拉松 賽道歡樂合影",
+        caption: "772 晴天於 2026 渣打臺北公益馬拉松現場與彩色造型氣球歡樂合影。",
+        src: "./images/run-sc-marathon-3.jpg",
+        fileName: "宋晴天_2026渣打公益馬拉松完賽_03.jpg",
+        accent: "#2B6CB0",
+        icon: "🎈"
+      },
+      {
+        id: "baseball-ct-77",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "77 號中華代表隊戰袍 ＆ 大甲鎮瀾宮平安旗",
+        caption: "身穿中華台北 77 號球衣於球場休息區留影，祈願賽事平安順利。",
+        src: "./images/baseball-ct-77.jpg",
+        fileName: "宋晴天_中華台北77號戰袍.jpg",
+        accent: "#1B6B7A",
+        icon: "⚾"
+      },
+      {
+        id: "baseball-czech",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "WBSC 國際交流：與捷克盲棒代表隊合影",
+        caption: "於國際盃賽場與捷克（Czech Republic）盲人棒球代表隊選手熱情交流合影。",
+        src: "./images/baseball-czech.jpg",
+        fileName: "宋晴天_WBSC捷克代表隊合影.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "baseball-italy",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "WBSC 國際交流：與義大利盲棒選手合影",
+        caption: "於國際盃賽場與義大利（Italy）盲人棒球選手賽後擊拳致意合影。",
+        src: "./images/baseball-italy.jpg",
+        fileName: "宋晴天_WBSC義大利選手合影.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "baseball-netherlands",
+        category: "baseball",
+        categoryLabel: "盲棒國手訓練",
+        title: "WBSC 國際交流：與荷蘭盲棒代表隊合影",
+        caption: "於國際盃賽場與荷蘭（Netherlands）盲人棒球代表隊選手賽後合影。",
+        src: "./images/baseball-netherlands.jpg",
+        fileName: "宋晴天_WBSC荷蘭代表隊合影.jpg",
+        accent: "#1B6B7A",
+        icon: "🤝"
+      },
+      {
+        id: "srv-baseball-emt-2",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "2026 秋季盃盲棒錦標賽 醫護組值勤（二）",
+        caption: "身穿中華隊外套與 77 號球帽、背負紅色急救包於醫護組帳篷執勤。",
+        src: "./images/srv-baseball-emt-2.jpg",
+        fileName: "宋晴天_盲棒醫護組執勤_02.jpg",
+        accent: "#1B6B7A",
+        icon: "🚑"
+      },
+      {
+        id: "srv-baseball-emt-3",
+        category: "volunteer",
+        categoryLabel: "公益志工服務",
+        title: "2026 秋季盃盲棒錦標賽 醫護組值勤（三）",
+        caption: "於賽事醫護組帳篷旁守護場上選手安全，隨時準備提供場邊急救支援。",
+        src: "./images/srv-baseball-emt-3.jpg",
+        fileName: "宋晴天_盲棒醫護組執勤_03.jpg",
+        accent: "#1B6B7A",
+        icon: "🚑"
+      },
+      {
+        id: "craft-wood-1",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "觸覺手作創作：手工串珠木雕吊飾（一）",
+        caption: "以觸覺細心編織串珠與木雕花藝吊飾，完成作品開心展示。",
+        src: "./images/craft-wood-1.jpg",
+        fileName: "宋晴天_手工串珠木雕創作_01.jpg",
+        accent: "#8C5E1A",
+        icon: "🎨"
+      },
+      {
+        id: "craft-wood-2",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "觸覺手作創作：手工串珠木雕吊飾（二）",
+        caption: "課堂中專注進行觸覺編織與串珠手作練習。",
+        src: "./images/craft-wood-2.jpg",
+        fileName: "宋晴天_手工串珠木雕創作_02.jpg",
+        accent: "#8C5E1A",
+        icon: "🎨"
+      },
+      {
+        id: "craft-wood-3",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "觸覺手作創作：手工串珠木雕吊飾（三）",
+        caption: "展現視障者透過雙手觸覺感受與創作的細膩工藝。",
+        src: "./images/craft-wood-3.jpg",
+        fileName: "宋晴天_手工串珠木雕創作_03.jpg",
+        accent: "#8C5E1A",
+        icon: "🎨"
+      },
+      {
+        id: "craft-crystal-1",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "國北護「療癒水晶樹 DIY」教室成品",
+        caption: "國北護課堂桌上擺放親手纏繞完成的紫水晶許願樹成品。",
+        src: "./images/craft-crystal-1.jpg",
+        fileName: "宋晴天_療癒水晶樹DIY_01.jpg",
+        accent: "#1B6B7A",
+        icon: "🌿"
+      },
+      {
+        id: "craft-crystal-2",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "學生輔導中心「把願望，種成一棵樹」工作坊",
+        caption: "參加國北護學生輔導中心療癒手作工作坊活動主題畫面。",
+        src: "./images/craft-crystal-2.jpg",
+        fileName: "宋晴天_療癒水晶樹DIY_02.jpg",
+        accent: "#1B6B7A",
+        icon: "🌿"
+      },
+      {
+        id: "craft-crystal-3",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "紫水晶許願樹 電腦桌前擺飾近照",
+        caption: "將親手製作的紫水晶樹擺放在電腦桌前，陪伴日常學習時光。",
+        src: "./images/craft-crystal-3.jpg",
+        fileName: "宋晴天_療癒水晶樹DIY_03.jpg",
+        accent: "#1B6B7A",
+        icon: "🌿"
+      },
+      {
+        id: "craft-crystal-4",
+        category: "campus",
+        categoryLabel: "校園生活與創作",
+        title: "國北護「療癒水晶樹 DIY」捧樹留影",
+        caption: "於國北護教室雙手捧著親手完成的紫水晶許願樹開心留影。",
+        src: "./images/craft-crystal-4.jpg",
+        fileName: "宋晴天_療癒水晶樹DIY_04.jpg",
+        accent: "#1B6B7A",
+        icon: "🌿"
+      }
+    ];
+
+    /* 證照與服務頁面預留圖設定（可替換為 ./images/cert-*.jpg 或 ./images/srv-*.jpg） */
+    const SLOT_FALLBACKS = {
+      "cert-medical":      { title: "醫療與急救防護證照", sub: "EMT-1 ‧ STOP THE BLEED® ‧ BLS ‧ 照顧服務員單一級", icon: "🩺", color: "#1B6B7A", src: "./images/cert-medical.jpg" },
+      "cert-massage":      { title: "傳統整復與保健證照", sub: "傳統整復推拿單一級 ‧ 丙級按摩 ‧ 芳療", icon: "🤲", color: "#102A43", src: "./images/cert-massage.jpg" },
+      "cert-info":         { title: "資訊與專業英語認證", sub: "PVQC 專業英文詞彙 ‧ TQC 企業人才技能", icon: "💻", color: "#2B6CB0", src: "./images/cert-info.png" },
+      "cert-honor":        { title: "2026 捷運盃黑客松競賽", sub: "《哩嘛幫幫盲》參賽感謝證明", icon: "🏅", color: "#B6862C", src: "./images/cert-honor.jpg" },
+      "cert-cards-award":  { title: "創意卡牌設計競賽 ── 優等", sub: "2026 全國全人健康創意卡牌設計競賽", icon: "🏆", color: "#B6862C", src: "./images/cert-cards-award.jpg" },
+      "cert-wbsc-roster":  { title: "WBSC 盲棒國際盃國家代表隊", sub: "世界第四名（殿軍）暨 77 號國手名冊", icon: "⚾", color: "#1B6B7A", src: "./images/cert-wbsc-roster.png" },
+      "cert-scholarship":  { title: "國立臺北護理健康大學 勤學書卷獎", sub: "114 學年度第二學期勤學書卷獎獎狀", icon: "🎓", color: "#B6862C", src: "./images/cert-scholarship.png" },
+      "cert-peer":         { title: "同儕支持員職前訓練結業證明", sub: "財團法人老五老基金會 ‧ 18 小時結訓", icon: "🤝", color: "#1B6B7A", src: "./images/cert-peer.jpg" },
+      "cert-tech-digital": { title: "國家技術士專業認證", sub: "勞動部四合一數位證明", icon: "📜", color: "#102A43", src: "./images/cert-tech-digital-card.jpg" },
+      "srv-assoc":           { title: "視障同儕支持與行政服務", sub: "新北市視障協會 ‧ 土城醫院 247 小時", icon: "🤝", color: "#1B6B7A", src: "./images/srv-assoc.jpg" },
+      "srv-assoc-115":       { title: "115 上學期新北市視障協會服務證明", sub: "115/09–11 共計 26 日 ‧ 208 小時", icon: "🤝", color: "#1B6B7A", src: "./images/srv-assoc-115.jpg" },
+      "srv-wmg":             { title: "2025 雙北世壯運運動防護", sub: "選手與裁判肌群放鬆 ‧ 80 小時", icon: "🩹", color: "#B6862C", src: "./images/srv-wmg.jpg" },
+      "srv-run":             { title: "最強市民飆 5K 挑戰賽支援", sub: "115/01/14 ‧ 115/02/04 各 5 小時", icon: "🏃", color: "#102A43", src: "./images/srv-run-5k.jpg" },
+      "srv-rainbow-group":   { title: "長照機構關懷與按摩公益服務", sub: "台北市彩虹心服務協會 ‧ 新北市達運長照機構", icon: "💛", color: "#8C5E1A", src: "./images/srv-rainbow-group.png" },
+      "srv-public-alliance": { title: "生命教育推廣與弱勢技能教學", sub: "台灣公益聯盟生命力講師 ‧ 視障夥伴考照指導", icon: "🕊️", color: "#1B6B7A", src: "./images/srv-public-alliance.jpg" },
+      "srv-ltc":             { title: "長照關懷與弱勢技能教學", sub: "長者陪伴 ‧ 無償指導視障夥伴考照", icon: "💛", color: "#8C5E1A", src: "./images/srv-ltc.jpg" }
+    };
+
+    /* 產生高質感 SVG 佔位圖（Data URI） */
+    function makePlaceholderSvg(title, sub, icon, color) {
+      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const safeSub = sub.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F1F5F8"/>
+              <stop offset="100%" stop-color="#E3ECF2"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="540" fill="url(#g)"/>
+          <rect x="28" y="28" width="904" height="484" rx="22" fill="#FFFFFF" stroke="${color}" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="480" cy="195" r="56" fill="${color}" fill-opacity="0.12"/>
+          <text x="480" y="214" text-anchor="middle" font-size="52" font-family="sans-serif">${icon}</text>
+          <text x="480" y="305" text-anchor="middle" font-size="28" font-weight="700" fill="#102A43" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">${safeTitle}</text>
+          <text x="480" y="352" text-anchor="middle" font-size="19" fill="#486581" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">${safeSub}</text>
+          <text x="480" y="438" text-anchor="middle" font-size="15" fill="#829AB1" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">（預留照片位置：放入真實照片後將自動顯示）</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    /* 載入圖片，若本地路徑不存在則自動切換為高質感 SVG */
+    function bindImageWithFallback(imgEl, realSrc, fallbackDataUri) {
+      imgEl.dataset.isFallback = "false";
+      imgEl.src = realSrc;
+      imgEl.onerror = () => {
+        if (imgEl.dataset.isFallback !== "true") {
+          imgEl.dataset.isFallback = "true";
+          imgEl.src = fallbackDataUri;
+        }
+      };
+    }
+
+    /* ========================================================================
+       一頁一頁式（Full-page Slides）核心控制
+       ======================================================================== */
+    const track = document.getElementById("slides-track");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const dots = Array.from(document.querySelectorAll(".dot-btn"));
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnHome = document.getElementById("btn-home");
+    const btnBrandHome = document.getElementById("btn-brand-home");
+    const pageIndicator = document.getElementById("page-indicator");
+    const announcer = document.getElementById("a11y-announcer");
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    function goToSlide(index) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      if (target === currentIndex && track.style.transform) return;
+
+      stopSpeech(); // 換頁自動停止上一頁語音
+      currentIndex = target;
+      track.style.transform = `translateY(-${currentIndex * 100}%)`;
+      slides[currentIndex].scrollTop = 0;
+
+      dots.forEach((dot, i) => {
+        dot.setAttribute("aria-current", i === currentIndex ? "true" : "false");
+      });
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === slides.length - 1;
+      pageIndicator.textContent = `第 ${currentIndex + 1} / ${slides.length} 頁`;
+
+      const title = slides[currentIndex].dataset.title || "";
+      announcer.textContent = `已切換至第 ${currentIndex + 1} 頁：${title}`;
+
+      isAnimating = true;
+      setTimeout(() => { isAnimating = false; }, 650);
+    }
+
+    /* 快速跳轉卡片 */
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => goToSlide(Number(btn.dataset.goto)));
+    });
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide)));
+    });
+    btnPrev.addEventListener("click", () => goToSlide(currentIndex - 1));
+    btnNext.addEventListener("click", () => goToSlide(currentIndex + 1));
+    btnHome.addEventListener("click", () => goToSlide(0));
+    btnBrandHome.addEventListener("click", () => goToSlide(0));
+
+    /* 滑鼠滾輪翻頁（僅在目前頁面已捲動到底／頂時才翻頁，確保長內容不卡死） */
+    let wheelLock = false;
+    window.addEventListener("wheel", (e) => {
+      if (document.getElementById("lightbox").classList.contains("open")) return;
+      if (isAnimating || wheelLock) return;
+
+      const activeSlide = slides[currentIndex];
+      const atTop = activeSlide.scrollTop <= 2;
+      const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 4;
+
+      if (e.deltaY > 25 && atBottom && currentIndex < slides.length - 1) {
+        wheelLock = true;
+        goToSlide(currentIndex + 1);
+        setTimeout(() => { wheelLock = false; }, 700);
+      } else if (e.deltaY < -25 && atTop && currentIndex > 0) {
+        wheelLock = true;
+        goToSlide(currentIndex - 1);
+        setTimeout(() => { wheelLock = false; }, 700);
+      }
+    }, { passive: true });
+
+    /* 鍵盤上下鍵翻頁 */
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        return;
+      }
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+      if (e.key === "ArrowDown" || e.key === "PageDown") {
+        const activeSlide = slides[currentIndex];
+        const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 4;
+        if (atBottom) {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        }
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        const activeSlide = slides[currentIndex];
+        if (activeSlide.scrollTop <= 2) {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        }
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      }
+    });
+
+    /* ========================================================================
+       無障礙功能：語音朗讀 (TTS)、大字體、高對比、電腦/手機模式切換
+       ======================================================================== */
+    const btnTts = document.getElementById("btn-tts");
+    const ttsLabel = document.getElementById("tts-label");
+    let isSpeaking = false;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      btnTts.setAttribute("aria-pressed", "false");
+      btnTts.classList.remove("active");
+      ttsLabel.textContent = "朗讀本頁";
+    }
+
+    btnTts.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        alert("您的瀏覽器目前不支援語音朗讀功能，建議使用 Chrome 或 Edge 瀏覽器。");
+        return;
+      }
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const textToRead = slides[currentIndex].innerText.replace(/\s+/g, " ").trim();
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = "zh-TW";
+      utter.rate = 0.96;
+      utter.onend = stopSpeech;
+      utter.onerror = stopSpeech;
+
+      isSpeaking = true;
+      btnTts.setAttribute("aria-pressed", "true");
+      btnTts.classList.add("active");
+      ttsLabel.textContent = "停止朗讀";
+      window.speechSynthesis.speak(utter);
+    });
+
+    /* 字體大小切換 */
+    const btnFont = document.getElementById("btn-font-size");
+    const fontLabel = document.getElementById("font-label");
+    const fontModes = [
+      { cls: "", label: "字體：標準" },
+      { cls: "font-large", label: "字體：大字" },
+      { cls: "font-xlarge", label: "字體：特大" }
+    ];
+    let fontIdx = 0;
+    btnFont.addEventListener("click", () => {
+      fontIdx = (fontIdx + 1) % fontModes.length;
+      document.documentElement.classList.remove("font-large", "font-xlarge");
+      if (fontModes[fontIdx].cls) {
+        document.documentElement.classList.add(fontModes[fontIdx].cls);
+      }
+      fontLabel.textContent = fontModes[fontIdx].label;
+    });
+
+    /* 高對比模式 */
+    const btnContrast = document.getElementById("btn-contrast");
+    btnContrast.addEventListener("click", () => {
+      const enabled = document.documentElement.classList.toggle("high-contrast");
+      btnContrast.setAttribute("aria-pressed", String(enabled));
+      btnContrast.classList.toggle("active", enabled);
+    });
+
+    /* 電腦 / 手機觀看模式切換 */
+    const btnViewMode = document.getElementById("btn-view-mode");
+    const viewIcon = document.getElementById("view-icon");
+    const viewLabel = document.getElementById("view-label");
+    btnViewMode.addEventListener("click", () => {
+      const isMobile = document.body.classList.toggle("mobile-preview-mode");
+      btnViewMode.setAttribute("aria-pressed", String(isMobile));
+      btnViewMode.classList.toggle("active", isMobile);
+      viewIcon.textContent = isMobile ? "📱" : "💻";
+      viewLabel.textContent = isMobile ? "手機模式" : "電腦模式";
+    });
+
+    /* 抽換照片編輯模式切換 */
+    const btnEditPhotos = document.getElementById("btn-edit-photos");
+    const editPhotosLabel = document.getElementById("edit-photos-label");
+    btnEditPhotos.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-photo-edit");
+      btnEditPhotos.setAttribute("aria-pressed", String(!hidden));
+      btnEditPhotos.classList.toggle("active", !hidden);
+      editPhotosLabel.textContent = hidden ? "抽換照片：關" : "抽換照片：開";
+    });
+
+    /* ========================================================================
+       本機抽換照片儲存機制 (IndexedDB 持久化 + 即時同步各頁與下載區)
+       ======================================================================== */
+    const customPhotoCache = {}; // { [key]: { dataUrl, fileName } }
+    const photoRegistry = {};    // { [key]: Array<() => void> }
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open("AndreCustomPhotos", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("photos")) db.createObjectStore("photos");
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllCustomPhotos() {
+      try {
+        const db = await openPhotoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction("photos", "readonly");
+          const store = tx.objectStore("photos");
+          const req = store.openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              customPhotoCache[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          req.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    async function saveCustomPhoto(key, value) {
+      customPhotoCache[key] = value;
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").put(value, key);
+      } catch (_) {}
+      notifyPhotoUpdated(key);
+    }
+
+    async function removeCustomPhoto(key) {
+      delete customPhotoCache[key];
+      try {
+        const db = await openPhotoDB();
+        const tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").delete(key);
+      } catch (_) {}
+      notifyPhotoUpdated(key);
+    }
+
+    function registerPhotoUpdater(key, fn) {
+      if (!photoRegistry[key]) photoRegistry[key] = [];
+      photoRegistry[key].push(fn);
+    }
+
+    function notifyPhotoUpdated(key) {
+      (photoRegistry[key] || []).forEach(fn => fn());
+    }
+
+    function mountPhotoEditBar(barEl, key) {
+      function renderBar() {
+        barEl.innerHTML = "";
+        const swapBtn = document.createElement("button");
+        swapBtn.type = "button";
+        swapBtn.className = "btn-swap-photo";
+        swapBtn.innerHTML = "📷 抽換照片";
+        swapBtn.addEventListener("click", () => {
+          const input = document.createElement("input");
+          input.type = "file";
+          input.accept = "image/*";
+          input.onchange = () => {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+              await saveCustomPhoto(key, { dataUrl: reader.result, fileName: file.name });
+              announcer.textContent = `已更新照片：${file.name}`;
+            };
+            reader.readAsDataURL(file);
+          };
+          input.click();
+        });
+        barEl.appendChild(swapBtn);
+
+        if (customPhotoCache[key]) {
+          const resetBtn = document.createElement("button");
+          resetBtn.type = "button";
+          resetBtn.className = "btn-reset-photo";
+          resetBtn.innerHTML = "↩️ 還原";
+          resetBtn.title = "還原為預設照片";
+          resetBtn.addEventListener("click", async () => {
+            await removeCustomPhoto(key);
+            announcer.textContent = "已還原為預設照片";
+          });
+          barEl.appendChild(resetBtn);
+        }
+      }
+      renderBar();
+      registerPhotoUpdater(key, renderBar);
+    }
+
+    /* ========================================================================
+       渲染首頁形象照、證照/服務預留圖、藝廊與下載專區
+       ======================================================================== */
+    const heroPortraitImg = document.getElementById("hero-portrait-img");
+    const heroEditBar = document.querySelector('[data-edit-for="hero-dome"]');
+    function applyHeroPhoto() {
+      const custom = customPhotoCache["hero-dome"];
+      heroPortraitImg.src = custom ? custom.dataUrl : "./images/hero-dome.jpg";
+    }
+    registerPhotoUpdater("hero-dome", applyHeroPhoto);
+    if (heroEditBar) mountPhotoEditBar(heroEditBar, "hero-dome");
+
+    document.querySelectorAll("img[data-photo-key]").forEach(img => {
+      const key = img.dataset.photoKey;
+      const cfg = SLOT_FALLBACKS[key];
+      if (!cfg) return;
+      const fallback = makePlaceholderSvg(cfg.title, cfg.sub, cfg.icon, cfg.color);
+
+      function applySlotPhoto() {
+        const custom = customPhotoCache[key];
+        if (custom) {
+          img.dataset.isFallback = "false";
+          img.src = custom.dataUrl;
+        } else {
+          bindImageWithFallback(img, cfg.src, fallback);
+        }
+      }
+      applySlotPhoto();
+      registerPhotoUpdater(key, applySlotPhoto);
+
+      if (img.closest(".cert-card")) {
+        img.addEventListener("click", () => openLightbox(img.src, cfg.title, cfg.sub));
+      }
+
+      const SERVICE_GALLERIES = {
+        "srv-assoc": [
+          { src: "./images/srv-assoc.jpg", cap: "新北市視障協會行政志工服務證明" },
+          { src: "./images/srv-tucheng-opening.jpg", cap: "新北市立土城醫院視障按摩小站開幕記者會（與香蕉哥哥合影）" },
+          { src: "./images/srv-outdoor-massage.jpg", cap: "臺北市政府前廣場「摩力充電站」戶外公益服務" }
+        ],
+        "srv-assoc-115": [
+          { src: "./images/srv-assoc-115.jpg", cap: "115 年 9–11 月（共計 26 日）208 小時正式服務證明" },
+          { src: "./images/photo-04.jpg", cap: "土城醫院摩力充電站服務現場實景" }
+        ],
+        "srv-wmg": [
+          { src: "./images/srv-wmg.jpg", cap: "2025 雙北世界壯年運動會 80 小時服務證明" },
+          { src: "./images/srv-baseball-emt.jpg", cap: "2026 秋季盃全國盲人棒球錦標賽醫護組場邊急救執勤" }
+        ],
+        "srv-run": [
+          { src: "./images/srv-run-5k.jpg", cap: "《最強市民飆 5K》115/01/14 志工證書（5 小時）" },
+          { src: "./images/srv-run-5k-0204.jpg", cap: "《最強市民飆 5K》115/02/04 志工證書（5 小時）" },
+          { src: "./images/photo-05.jpg", cap: "2025 臺北馬拉松志工榮譽證書" }
+        ],
+        "srv-rainbow-group": [
+          { src: "./images/srv-rainbow-group.png", cap: "台北市彩虹心服務協會於新北市達運長照機構公益合照" },
+          { src: "./images/srv-rainbow-post.png", cap: "115/07/30 彩虹心服務協會長照服務活動紀實" },
+          { src: "./images/srv-ltc.jpg", cap: "長照機構調理實作關懷紀錄" }
+        ],
+        "srv-public-alliance": [
+          { src: "./images/srv-public-alliance.jpg", cap: "社團法人台灣公益聯盟 生命力講師培訓班" },
+          { src: "./images/life-lecturer-reel.jpg", cap: "台灣公益聯盟生命力講師培訓專訪" },
+          { src: "./images/teach-massage-1.jpg", cap: "「授課中」輔導視障夥伴學習按摩推拿與考照教學（一）" },
+          { src: "./images/teach-massage-2.jpg", cap: "一對一示範手部推拿與經絡調理（二）" },
+          { src: "./images/teach-massage-3.jpg", cap: "視障按摩推廣教學教室全覽（三）" }
+        ]
+      };
+
+      const slotWrap = img.closest(".media-slot");
+      const galleryPhotos = SERVICE_GALLERIES[key];
+      if (slotWrap && img.closest(".service-card") && galleryPhotos && galleryPhotos.length > 1) {
+        let activeSlideIdx = 0;
+        const counter = document.createElement("span");
+        counter.className = "slot-counter";
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "slot-nav-btn prev";
+        prevBtn.setAttribute("aria-label", "上一張活動照片");
+        prevBtn.textContent = "‹";
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "slot-nav-btn next";
+        nextBtn.setAttribute("aria-label", "下一張活動照片");
+        nextBtn.textContent = "›";
+        slotWrap.appendChild(counter);
+        slotWrap.appendChild(prevBtn);
+        slotWrap.appendChild(nextBtn);
+
+        const thumbsBar = document.createElement("div");
+        thumbsBar.className = "mini-thumbs";
+        const thumbBtns = galleryPhotos.map((p, idx) => {
+          const tb = document.createElement("button");
+          tb.type = "button";
+          tb.className = "mini-thumb-btn";
+          tb.setAttribute("aria-label", `切換至第 ${idx + 1} 張：${p.cap}`);
+          const tImg = document.createElement("img");
+          tImg.src = p.src;
+          tImg.alt = p.cap;
+          tb.appendChild(tImg);
+          tb.addEventListener("click", () => setServicePhoto(idx));
+          thumbsBar.appendChild(tb);
+          return tb;
+        });
+        slotWrap.insertAdjacentElement("afterend", thumbsBar);
+
+        function setServicePhoto(idx) {
+          activeSlideIdx = (idx + galleryPhotos.length) % galleryPhotos.length;
+          const custom = activeSlideIdx === 0 ? customPhotoCache[key] : null;
+          img.src = custom ? custom.dataUrl : galleryPhotos[activeSlideIdx].src;
+          counter.textContent = `${activeSlideIdx + 1} / ${galleryPhotos.length}`;
+          thumbBtns.forEach((b, i) => b.classList.toggle("active", i === activeSlideIdx));
+        }
+
+        prevBtn.addEventListener("click", (e) => { e.stopPropagation(); setServicePhoto(activeSlideIdx - 1); });
+        nextBtn.addEventListener("click", (e) => { e.stopPropagation(); setServicePhoto(activeSlideIdx + 1); });
+        img.addEventListener("click", () => {
+          openLightbox(img.src, cfg.title, galleryPhotos[activeSlideIdx].cap);
+        });
+        setServicePhoto(0);
+      } else if (slotWrap && img.closest(".service-card")) {
+        img.addEventListener("click", () => openLightbox(img.src, cfg.title, cfg.sub));
+      }
+
+      if (slotWrap && slotWrap.parentElement) {
+        const editBar = document.createElement("div");
+        editBar.className = "photo-edit-bar";
+        const anchor = slotWrap.nextElementSibling && slotWrap.nextElementSibling.classList.contains("mini-thumbs")
+          ? slotWrap.nextElementSibling
+          : slotWrap;
+        anchor.insertAdjacentElement("afterend", editBar);
+        mountPhotoEditBar(editBar, key);
+      }
+    });
+
+    const galleryGrid = document.getElementById("gallery-grid");
+    const downloadGrid = document.getElementById("download-grid");
+
+    const CAPTION_STORAGE_KEY = "andre_custom_captions_v1";
+    let customCaptionCache = {};
+    try {
+      customCaptionCache = JSON.parse(localStorage.getItem(CAPTION_STORAGE_KEY) || "{}");
+    } catch (_) {}
+
+    function getPhotoCaption(item) {
+      return Object.prototype.hasOwnProperty.call(customCaptionCache, item.id)
+        ? customCaptionCache[item.id]
+        : item.caption;
+    }
+
+    function savePhotoCaption(id, text) {
+      customCaptionCache[id] = text;
+      try {
+        localStorage.setItem(CAPTION_STORAGE_KEY, JSON.stringify(customCaptionCache));
+      } catch (_) {}
+      document.querySelectorAll(`[data-caption-for="${id}"]`).forEach(el => {
+        el.textContent = text;
+      });
+    }
+
+    const GALLERY_EXCLUDED_IDS = new Set([
+      "cert-wbsc-roster", "cert-wbsc-official", "photo-03", "photo-05",
+      "srv-assoc", "srv-assoc-115", "srv-wmg", "srv-vol-july", "srv-vol-78",
+      "srv-vol-6h", "srv-run-17", "srv-run-5k-0204"
+    ]);
+    const GALLERY_ITEMS = PHOTO_DATA.filter(
+      p => ["baseball", "volunteer", "campus"].includes(p.category) && !GALLERY_EXCLUDED_IDS.has(p.id)
+    );
+
+    function renderGallery(filter = "all") {
+      galleryGrid.innerHTML = "";
+      const list = filter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(p => p.category === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "photo-card is-gallery-card";
+
+        const thumbBtn = document.createElement("button");
+        thumbBtn.type = "button";
+        thumbBtn.className = "photo-thumb-btn";
+        thumbBtn.setAttribute("aria-label", `放大檢視：${item.title}`);
+
+        const img = document.createElement("img");
+        img.alt = `${item.title} — ${getPhotoCaption(item)}`;
+        const fallback = makePlaceholderSvg(item.title, item.categoryLabel, item.icon, item.accent);
+        function applyGalleryImg() {
+          const custom = customPhotoCache[item.id];
+          if (custom) {
+            img.dataset.isFallback = "false";
+            img.src = custom.dataUrl;
+          } else {
+            bindImageWithFallback(img, item.src, fallback);
+          }
+        }
+        applyGalleryImg();
+        registerPhotoUpdater(item.id, applyGalleryImg);
+
+        thumbBtn.appendChild(img);
+        thumbBtn.addEventListener("click", () => openLightbox(img.src, item.title, getPhotoCaption(item)));
+
+        const meta = document.createElement("div");
+        meta.className = "photo-meta";
+        const currentCaption = getPhotoCaption(item);
+        meta.innerHTML = `
+          <span class="badge-pill" style="align-self:flex-start;">${item.categoryLabel}</span>
+          <div class="photo-title">${item.title}</div>
+          <p class="photo-caption" data-caption-for="${item.id}"></p>
+        `;
+        meta.querySelector(".photo-caption").textContent = currentCaption;
+
+        const captionInput = document.createElement("textarea");
+        captionInput.className = "caption-editor";
+        captionInput.value = currentCaption;
+        captionInput.placeholder = "寫下短短一段照片解說⋯⋯";
+        captionInput.setAttribute("aria-label", `編輯照片解說：${item.title}`);
+        captionInput.addEventListener("input", () => {
+          savePhotoCaption(item.id, captionInput.value);
+          img.alt = `${item.title} — ${captionInput.value}`;
+        });
+        meta.appendChild(captionInput);
+
+        const editBar = document.createElement("div");
+        editBar.className = "photo-edit-bar";
+        mountPhotoEditBar(editBar, item.id);
+        meta.appendChild(editBar);
+
+        card.appendChild(thumbBtn);
+        card.appendChild(meta);
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    /* 燈箱 */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    function openLightbox(src, title, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+      lightboxClose.focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    /* ========================================================================
+       第 6 頁：下載機制（真實圖檔下載 + 自訂抽換圖 + SVG 佔位圖轉 PNG Blob 下載）
+       ======================================================================== */
+    async function getPhotoBlob(item) {
+      const custom = customPhotoCache[item.id];
+      if (custom && custom.dataUrl) {
+        const res = await fetch(custom.dataUrl);
+        return { blob: await res.blob(), name: custom.fileName || item.fileName };
+      }
+      const fallbackUri = makePlaceholderSvg(item.title, item.categoryLabel, item.icon, item.accent);
+      try {
+        if (window.location.protocol !== "file:") {
+          const res = await fetch(item.src);
+          if (res.ok) {
+            return { blob: await res.blob(), name: item.src.split("/").pop() || item.fileName };
+          }
+        }
+      } catch (_) {}
+
+      // 若是本機 file:// 或尚未放入真實照片，透過 Canvas 轉為高解析 PNG Blob 確保可下載
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || 960;
+          canvas.height = img.naturalHeight || 540;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => resolve({ blob, name: item.fileName }), "image/png");
+        };
+        img.onerror = () => {
+          img.src = fallbackUri;
+        };
+        img.src = item.src;
+      });
+    }
+
+    function triggerDownloadBlob(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function renderDownloadCenter() {
+      downloadGrid.innerHTML = "";
+      PHOTO_DATA.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "photo-thumb-btn";
+        imgWrap.style.cursor = "default";
+        const img = document.createElement("img");
+        img.alt = item.title;
+        const fallback = makePlaceholderSvg(item.title, item.categoryLabel, item.icon, item.accent);
+        function applyDlImg() {
+          const custom = customPhotoCache[item.id];
+          if (custom) {
+            img.dataset.isFallback = "false";
+            img.src = custom.dataUrl;
+          } else {
+            bindImageWithFallback(img, item.src, fallback);
+          }
+        }
+        applyDlImg();
+        registerPhotoUpdater(item.id, applyDlImg);
+        imgWrap.appendChild(img);
+
+        const meta = document.createElement("div");
+        meta.className = "photo-meta";
+        meta.innerHTML = `
+          <div class="photo-title">${item.title}</div>
+          <p class="photo-caption" data-caption-for="${item.id}"></p>
+        `;
+        meta.querySelector(".photo-caption").textContent = getPhotoCaption(item);
+
+        const editBar = document.createElement("div");
+        editBar.className = "photo-edit-bar";
+        mountPhotoEditBar(editBar, item.id);
+        meta.appendChild(editBar);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn-download";
+        dlBtn.innerHTML = "⬇️ 下載此照片（JPG/PNG）";
+        dlBtn.addEventListener("click", async () => {
+          dlBtn.disabled = true;
+          dlBtn.textContent = "準備下載中...";
+          const { blob, name } = await getPhotoBlob(item);
+          triggerDownloadBlob(blob, name);
+          dlBtn.disabled = false;
+          dlBtn.innerHTML = "⬇️ 下載此照片（JPG/PNG）";
+        });
+
+        meta.appendChild(dlBtn);
+        card.appendChild(imgWrap);
+        card.appendChild(meta);
+        downloadGrid.appendChild(card);
+      });
+    }
+
+    /* 一鍵打包下載全部照片 */
+    async function handleDownloadAll(btn, restoreHtml) {
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在打包照片...";
+
+      try {
+        if (typeof JSZip !== "undefined") {
+          const zip = new JSZip();
+          const folder = zip.folder("宋晴天_安得烈協會授權圖庫");
+          for (const item of PHOTO_DATA) {
+            const { blob, name } = await getPhotoBlob(item);
+            folder.file(name, blob);
+          }
+          const content = await zip.generateAsync({ type: "blob" });
+          triggerDownloadBlob(content, "宋晴天_安得烈慈善協會授權照片包.zip");
+        } else {
+          for (const item of PHOTO_DATA) {
+            const { blob, name } = await getPhotoBlob(item);
+            triggerDownloadBlob(blob, name);
+            await new Promise(r => setTimeout(r, 350));
+          }
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = restoreHtml;
+      }
+    }
+
+    document.getElementById("btn-download-all").addEventListener("click", function () {
+      handleDownloadAll(this, "📦 一鍵打包下載全部照片");
+    });
+    document.getElementById("btn-topbar-download-all").addEventListener("click", function () {
+      handleDownloadAll(this, '<span aria-hidden="true">📥</span><span>一鍵下載全部照片</span>');
+    });
+
+    /* 初始化（含載入本機已抽換的照片） */
+    renderGallery("all");
+    renderDownloadCenter();
+    goToSlide(0);
+    loadAllCustomPhotos().then(() => {
+      Object.keys(customPhotoCache).forEach(notifyPhotoUpdated);
+    });
+  </script>
+</body>
+</html>
