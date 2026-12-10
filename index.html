@@ -561,12 +561,12 @@
        第 2 頁：感謝專頁（正式信箋設計）
        ========================================================================== */
     .letter-paper {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-left: 6px solid var(--accent-teal);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF5E8 100%);
+      border: 1px solid rgba(182, 134, 44, 0.32);
+      border-left: 6px solid var(--accent-gold);
       border-radius: var(--radius-lg);
-      padding: 20px 28px;
-      box-shadow: var(--shadow-soft);
+      padding: 22px 30px;
+      box-shadow: 0 12px 32px rgba(16, 42, 67, 0.08);
       position: relative;
       max-width: 720px;
       margin: 0 auto;
@@ -579,16 +579,16 @@
     }
     .letter-salutation {
       font-family: inherit;
-      font-size: 1.14rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .letter-body p {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.56;
+      font-size: 1.02rem;
+      line-height: 1.68;
     }
     .letter-pillars {
       display: grid;
@@ -675,6 +675,7 @@
       display: block;
     }
     .cert-card .media-slot {
+      position: relative;
       aspect-ratio: 4 / 3;
       background: var(--bg-subtle);
     }
@@ -693,7 +694,7 @@
     body.hide-photo-edit .photo-edit-bar {
       display: none;
     }
-    .btn-swap-photo, .btn-reset-photo {
+    .btn-swap-photo, .btn-reset-photo, .btn-delete-photo {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -713,10 +714,10 @@
       color: #fff;
       border-color: var(--accent-teal);
     }
-    .btn-reset-photo {
+    .btn-reset-photo, .btn-delete-photo {
       color: var(--text-muted);
     }
-    .btn-reset-photo:hover {
+    .btn-reset-photo:hover, .btn-delete-photo:hover {
       background: #FEE2E2;
       color: #991B1B;
       border-color: #FCA5A5;
@@ -1386,7 +1387,7 @@
                 <div class="media-slot">
                   <img data-photo-key="srv-wmg" alt="2025 雙北世界壯年運動會運動防護服務" />
                 </div>
-                <p>於 2025 雙北世界壯年運動會（世壯運）期間，為各國選手與裁判提供運動按摩、肌群放鬆與經絡保健服務。</p>
+                <p>於 2025 雙北世界壯年運動會（世壯運）期間為選手與裁判提供運動按摩、肌群放鬆與經絡保健，並於運動場邊支援身障選手按摩調理與美式盲棒救護志工。</p>
               </article>
 
               <article class="card service-card">
@@ -1406,20 +1407,20 @@
                   <span class="badge-pill">長期公益</span>
                 </div>
                 <div class="media-slot">
-                  <img data-photo-key="srv-rainbow-group" alt="台北市彩虹心服務協會於新北市達運長照機構公益關懷合照" />
+                  <img data-photo-key="srv-rainbow-group" alt="台北市彩虹心服務協會於新北市達運長照機構公益合照" />
                 </div>
                 <p>隨台北市彩虹心服務協會前往新北市達運等長照機構，以歡唱陪伴與專業按摩服務長輩，同時持續提供長照調理實作與陪伴關懷。</p>
               </article>
 
               <article class="card service-card">
                 <div class="service-header">
-                  <h3>生命教育推廣與弱勢技能教學</h3>
+                  <h3>生命教育推廣與按摩技能教學</h3>
                   <span class="badge-pill">長期公益</span>
                 </div>
                 <div class="media-slot">
                   <img data-photo-key="srv-public-alliance" alt="社團法人台灣公益聯盟生命力講師培訓班" />
                 </div>
-                <p>參與台灣公益聯盟生命力講師培訓與生命教育推廣，並無償指導視障夥伴學習按摩推拿技術與考取國家證照。</p>
+                <p>參與台灣公益聯盟生命力講師培訓與生命教育推廣，並無償指導需要協助的朋友學習按摩推拿技術與考取國家證照。</p>
               </article>
             </div>
           </div>
@@ -1961,10 +1962,10 @@
         id: "srv-baseball-emt",
         category: "volunteer",
         categoryLabel: "公益志工服務",
-        title: "2026 秋季盃全國盲人棒球錦標賽 醫護組場邊急救",
-        caption: "身兼醫護組救護人員於盲人棒球錦標賽場邊值勤，提供選手即時急救與運動防護。",
+        title: "美式盲人棒球賽事 救護志工服務",
+        caption: "於美式盲人棒球賽事擔任場邊救護志工，提供選手即時急救與運動防護。",
         src: "./images/srv-baseball-emt.jpg",
-        fileName: "宋晴天_2026盲棒錦標賽醫護組場邊急救.jpg",
+        fileName: "宋晴天_美式盲棒救護志工_01.jpg",
         accent: "#1B6B7A",
         icon: "🚑"
       },
@@ -2005,10 +2006,10 @@
         id: "teach-massage-1",
         category: "volunteer",
         categoryLabel: "公益志工服務",
-        title: "輔導視障夥伴學習按摩推拿與考照教學（一）",
-        caption: "「授課中」無償指導視障夥伴按摩推拿實務與國家證照考照技巧。",
+        title: "輔導需要協助的人學習按摩推拿與考照教學（一）",
+        caption: "「授課中」無償指導需要協助的朋友學習按摩推拿實務與國家證照考照技巧。",
         src: "./images/teach-massage-1.jpg",
-        fileName: "宋晴天_視障夥伴按摩教學現場_01.jpg",
+        fileName: "宋晴天_按摩教學現場_01.jpg",
         accent: "#8C5E1A",
         icon: "💛"
       },
@@ -2016,10 +2017,10 @@
         id: "teach-massage-2",
         category: "volunteer",
         categoryLabel: "公益志工服務",
-        title: "輔導視障夥伴學習按摩推拿與考照教學（二）",
-        caption: "一對一示範手部推拿與經絡調理動作，協助同儕精進技術。",
+        title: "輔導需要協助的人學習按摩推拿與考照教學（二）",
+        caption: "一對一示範手部推拿與經絡調理動作，協助學員精進技術。",
         src: "./images/teach-massage-2.jpg",
-        fileName: "宋晴天_視障夥伴按摩教學現場_02.jpg",
+        fileName: "宋晴天_按摩教學現場_02.jpg",
         accent: "#8C5E1A",
         icon: "💛"
       },
@@ -2027,10 +2028,10 @@
         id: "teach-massage-3",
         category: "volunteer",
         categoryLabel: "公益志工服務",
-        title: "輔導視障夥伴學習按摩推拿與考照教學（三）",
-        caption: "視障按摩推廣教學教室全覽，陪伴夥伴以一技之長自信自立。",
+        title: "輔導需要協助的人學習按摩推拿與考照教學（三）",
+        caption: "按摩推廣教學教室全覽，陪伴需要協助的朋友以一技之長自信自立。",
         src: "./images/teach-massage-3.jpg",
-        fileName: "宋晴天_視障夥伴按摩教學現場_03.jpg",
+        fileName: "宋晴天_按摩教學現場_03.jpg",
         accent: "#8C5E1A",
         icon: "💛"
       },
@@ -2637,6 +2638,25 @@
           });
           barEl.appendChild(resetBtn);
         }
+
+        const cardEl = barEl.closest(".photo-card");
+        if (cardEl) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-delete-photo";
+          delBtn.innerHTML = "🗑️ 刪除";
+          delBtn.title = "從藝廊與下載區移除此照片";
+          delBtn.addEventListener("click", () => {
+            try {
+              const deleted = JSON.parse(localStorage.getItem("andre_deleted_photos_v1") || "[]");
+              if (!deleted.includes(key)) deleted.push(key);
+              localStorage.setItem("andre_deleted_photos_v1", JSON.stringify(deleted));
+            } catch (_) {}
+            cardEl.remove();
+            announcer.textContent = "已移除該照片";
+          });
+          barEl.appendChild(delBtn);
+        }
       }
       renderBar();
       registerPhotoUpdater(key, renderBar);
@@ -2676,7 +2696,38 @@
         img.addEventListener("click", () => openLightbox(img.src, cfg.title, cfg.sub));
       }
 
-      const SERVICE_GALLERIES = {
+      const SLOT_GALLERIES = {
+        "cert-tech-digital": [
+          { src: "./images/cert-tech-digital-card.jpg", cap: "勞動部四合一國家技術士數位證明" },
+          { src: "./images/cert-tech-tuina.jpg", cap: "民俗調理業傳統整復推拿技術士（單一級）" },
+          { src: "./images/cert-tech-caregiver.jpg", cap: "照顧服務員技術士（單一級）" },
+          { src: "./images/cert-tech-massage.jpg", cap: "按摩技術士（丙級）" },
+          { src: "./images/cert-tech-ceramic.jpg", cap: "陶瓷石膏模技術士（丙級）" }
+        ],
+        "cert-medical": [
+          { src: "./images/cert-emt1.jpg", cap: "衛生福利部 EMT-1 初級救護技術員證書" },
+          { src: "./images/cert-medical.jpg", cap: "BLS 基本救命術合格證書" },
+          { src: "./images/cert-stb.jpg", cap: "美國外科醫學會 STOP THE BLEED® 止血救命術完訓證書" },
+          { src: "./images/cert-tech-caregiver.jpg", cap: "中華民國照顧服務員單一級技術士證" },
+          { src: "./images/cert-irb-9h.jpg", cap: "研究倫理教育訓練（II）9 小時及格證明" }
+        ],
+        "cert-massage": [
+          { src: "./images/cert-massage.jpg", cap: "芳香精油保健師認證書" },
+          { src: "./images/cert-tuina-c80.jpg", cap: "傳統整復推拿 C 班 80 小時結訓證書" },
+          { src: "./images/cert-tuina-110.jpg", cap: "傳統整復推拿 110 小時結訓證書" },
+          { src: "./images/cert-wellness-1060.jpg", cap: "養生舒壓技能班 1060 小時結訓證書" },
+          { src: "./images/cert-pediatric.jpg", cap: "小兒推拿專業研習證明" }
+        ],
+        "cert-info": [
+          { src: "./images/cert-info.png", cap: "PVQC 專業英文詞彙能力國際認證" },
+          { src: "./images/cert-tqc.png", cap: "TQC-OA 中文輸入進階級技能認證" },
+          { src: "./images/cert-ai.png", cap: "中山醫大 AI 視覺行銷與影音創作班結訓證書" }
+        ],
+        "cert-wbsc-roster": [
+          { src: "./images/cert-wbsc-roster.png", cap: "2026 WBSC 盲棒國際盃 世界殿軍與 77 號國手名冊" },
+          { src: "./images/cert-wbsc-official.jpg", cap: "入選 2026 WBSC 盲棒國際盃國手兼防護員正式公假函" },
+          { src: "./images/comp-beep-champ-combo.png", cap: "115 年美式盲人棒球推廣計畫 冠軍獎狀與獎盃" }
+        ],
         "srv-assoc": [
           { src: "./images/srv-assoc.jpg", cap: "新北市視障協會行政志工服務證明" },
           { src: "./images/srv-tucheng-opening.jpg", cap: "新北市立土城醫院視障按摩小站開幕記者會（與香蕉哥哥合影）" },
@@ -2688,7 +2739,7 @@
         ],
         "srv-wmg": [
           { src: "./images/srv-wmg.jpg", cap: "2025 雙北世界壯年運動會 80 小時服務證明" },
-          { src: "./images/srv-baseball-emt.jpg", cap: "2026 秋季盃全國盲人棒球錦標賽醫護組場邊急救執勤" }
+          { src: "./images/srv-baseball-emt.jpg", cap: "美式盲人棒球賽事 救護志工服務" }
         ],
         "srv-run": [
           { src: "./images/srv-run-5k.jpg", cap: "《最強市民飆 5K》115/01/14 志工證書（5 小時）" },
@@ -2702,15 +2753,15 @@
         "srv-public-alliance": [
           { src: "./images/srv-public-alliance.jpg", cap: "社團法人台灣公益聯盟 生命力講師培訓班" },
           { src: "./images/life-lecturer-reel.jpg", cap: "台灣公益聯盟生命力講師培訓專訪" },
-          { src: "./images/teach-massage-1.jpg", cap: "「授課中」輔導視障夥伴學習按摩推拿與考照教學（一）" },
+          { src: "./images/teach-massage-1.jpg", cap: "「授課中」輔導需要協助的朋友學習按摩推拿與考照教學（一）" },
           { src: "./images/teach-massage-2.jpg", cap: "一對一示範手部推拿與經絡調理（二）" },
-          { src: "./images/teach-massage-3.jpg", cap: "視障按摩推廣教學教室全覽（三）" }
+          { src: "./images/teach-massage-3.jpg", cap: "按摩推廣教學教室全覽（三）" }
         ]
       };
 
       const slotWrap = img.closest(".media-slot");
-      const galleryPhotos = SERVICE_GALLERIES[key];
-      if (slotWrap && img.closest(".service-card") && galleryPhotos && galleryPhotos.length > 1) {
+      const galleryPhotos = SLOT_GALLERIES[key];
+      if (slotWrap && (img.closest(".service-card") || img.closest(".cert-card")) && galleryPhotos && galleryPhotos.length > 1) {
         let activeSlideIdx = 0;
         const counter = document.createElement("span");
         counter.className = "slot-counter";
