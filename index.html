@@ -1085,18 +1085,33 @@
 
   <!-- 側邊分頁圓點 -->
   <nav class="side-dots" aria-label="頁面快速導覽">
-    <button type="button" class="dot-btn" data-slide="0" data-label="1. 首頁總覽" aria-label="第 1 頁：首頁總覽" aria-current="true"></button>
-    <button type="button" class="dot-btn" data-slide="1" data-label="2. 感恩致謝函" aria-label="第 2 頁：感恩致謝函"></button>
-    <button type="button" class="dot-btn" data-slide="2" data-label="3. 專業證照與競賽" aria-label="第 3 頁：專業證照與競賽"></button>
-    <button type="button" class="dot-btn" data-slide="3" data-label="4. 公益服務" aria-label="第 4 頁：公益服務"></button>
-    <button type="button" class="dot-btn" data-slide="4" data-label="5. 生活側拍藝廊" aria-label="第 5 頁：生活側拍藝廊"></button>
-    <button type="button" class="dot-btn" data-slide="5" data-label="6. 照片下載區" aria-label="第 6 頁：照片下載區"></button>
+    <button type="button" class="dot-btn" data-slide="0" data-label="0. 專案封面" aria-label="封面頁：專案封面" aria-current="true"></button>
+    <button type="button" class="dot-btn" data-slide="1" data-label="1. 首頁總覽" aria-label="第 1 頁：首頁總覽"></button>
+    <button type="button" class="dot-btn" data-slide="2" data-label="2. 感恩致謝函" aria-label="第 2 頁：感恩致謝函"></button>
+    <button type="button" class="dot-btn" data-slide="3" data-label="3. 專業證照與競賽" aria-label="第 3 頁：專業證照與競賽"></button>
+    <button type="button" class="dot-btn" data-slide="4" data-label="4. 公益服務" aria-label="第 4 頁：公益服務"></button>
+    <button type="button" class="dot-btn" data-slide="5" data-label="5. 生活側拍藝廊" aria-label="第 5 頁：生活側拍藝廊"></button>
+    <button type="button" class="dot-btn" data-slide="6" data-label="6. 照片下載區" aria-label="第 6 頁：照片下載區"></button>
   </nav>
 
   <!-- 主視窗舞台 -->
   <div class="viewport-wrapper">
     <main id="main-stage" class="slides-stage" tabindex="-1">
       <div class="slides-track" id="slides-track">
+
+        <!-- =================================================================
+             封面頁：【專案封面】黏土手作資訊圖（點擊進入開始）
+             ================================================================= -->
+        <section class="slide" data-title="專案封面" aria-label="封面頁：專案封面">
+          <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;">
+            <div style="background:var(--bg-card);padding:12px;border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);border:2px solid var(--border-hairline);max-width:460px;width:100%;">
+              <img data-goto="1" src="./images/hero-clay-infographic.jpg" alt="安德烈培鷹計畫（大專組）宋晴天 黏土手作風格封面資訊圖" style="width:100%;height:auto;border-radius:16px;display:block;cursor:pointer;" />
+            </div>
+            <button type="button" class="btn-download-all" data-goto="1" style="padding:14px 36px;font-size:1.1rem;border-radius:999px;box-shadow:var(--shadow-soft);">
+              ✨ 點擊進入開始 →
+            </button>
+          </div>
+        </section>
 
         <!-- =================================================================
              第 1 頁：【首頁】感恩與導覽總覽
@@ -1114,42 +1129,42 @@
               </div>
               <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
                 <div class="hero-portrait-wrap">
-                  <img id="hero-portrait-img" data-editable-key="hero-dome" src="./images/hero-clay-infographic.jpg" alt="安德烈培鷹計畫（大專組）宋晴天 黏土手作風格感恩資訊圖" />
+                  <img id="hero-portrait-img" data-editable-key="hero-dome" src="./images/hero-dome.jpg" alt="受獎人宋晴天受邀於台鋼雄鷹臺北大巨蛋開場表演時身穿中華隊棒球衣的形象照" />
                 </div>
                 <div class="photo-edit-bar" data-edit-for="hero-dome"></div>
               </div>
             </div>
 
             <div class="hub-grid" role="navigation" aria-label="首頁快速跳轉選單">
-              <button type="button" class="hub-card" data-goto="1">
+              <button type="button" class="hub-card" data-goto="2">
                 <span class="hub-icon" aria-hidden="true">💌</span>
                 <span class="hub-title">給安得烈與羅執行長的感謝信</span>
                 <span class="hub-desc">誠摯分享獎助學金的妥善規劃與我「從受助者成為施助者」的承諾。</span>
                 <span class="hub-cta">前往閱讀 →</span>
               </button>
 
-              <button type="button" class="hub-card" data-goto="2">
+              <button type="button" class="hub-card" data-goto="3">
                 <span class="hub-icon" aria-hidden="true">📜</span>
                 <span class="hub-title">專業證照與學習成就</span>
                 <span class="hub-desc">EMT-1、BLS、照服員、傳統整復推拿、勤學書卷獎、WBSC 盲棒殿軍與卡牌競賽優等。</span>
                 <span class="hub-cta">查看認證 →</span>
               </button>
 
-              <button type="button" class="hub-card" data-goto="3">
+              <button type="button" class="hub-card" data-goto="4">
                 <span class="hub-icon" aria-hidden="true">🤝</span>
                 <span class="hub-title">公益服務與志工足跡</span>
                 <span class="hub-desc">視障協會行政與視力協助、世壯運運動防護、路跑支援與長照關懷教學。</span>
                 <span class="hub-cta">查看紀錄 →</span>
               </button>
 
-              <button type="button" class="hub-card" data-goto="4">
+              <button type="button" class="hub-card" data-goto="5">
                 <span class="hub-icon" aria-hidden="true">⚾</span>
                 <span class="hub-title">追夢足跡與生活側拍藝廊</span>
                 <span class="hub-desc">盲棒國手、競賽榮譽、公益志工、校園創作與證照圖庫，點擊可大圖檢視。</span>
                 <span class="hub-cta">瀏覽藝廊 →</span>
               </button>
 
-              <button type="button" class="hub-card" data-goto="5">
+              <button type="button" class="hub-card" data-goto="6">
                 <span class="hub-icon" aria-hidden="true">📥</span>
                 <span class="hub-title">協會專用照片原檔下載區</span>
                 <span class="hub-desc">全數授權協會用於成果報告與文宣報導，支援單張與一鍵打包下載。</span>
@@ -2693,7 +2708,7 @@
     const heroEditBar = document.querySelector('[data-edit-for="hero-dome"]');
     function applyHeroPhoto() {
       const custom = customPhotoCache["hero-dome"];
-      heroPortraitImg.src = custom ? custom.dataUrl : "./images/hero-clay-infographic.jpg";
+      heroPortraitImg.src = custom ? custom.dataUrl : "./images/hero-dome.jpg";
     }
     registerPhotoUpdater("hero-dome", applyHeroPhoto);
     if (heroEditBar) mountPhotoEditBar(heroEditBar, "hero-dome");
