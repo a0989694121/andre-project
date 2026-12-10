@@ -3346,7 +3346,11 @@
       "srv-baseball-emt-2": "盲人棒球賽事救護與醫護組志工",
       "srv-baseball-emt-3": "盲人棒球賽事救護與醫護組志工",
       "srv-public-alliance": "台灣公益聯盟 生命力講師培訓",
-      "life-lecturer-reel": "台灣公益聯盟 生命力講師培訓"
+      "life-lecturer-reel": "台灣公益聯盟 生命力講師培訓",
+      // 與公眾人物一齊推動身障就業平權合併
+      "srv-tucheng-opening": "與公眾人物一齊推動身障就業平權",
+      "srv-advocacy-1": "與公眾人物一齊推動身障就業平權",
+      "srv-advocacy-2": "與公眾人物一齊推動身障就業平權"
     };
 
     function buildGalleryGroups(items) {
@@ -3373,8 +3377,22 @@
 
     function renderGallery(filter = "all") {
       galleryGrid.innerHTML = "";
-      const rawList = filter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter(p => p.category === filter);
+      const deletedIds = new Set(JSON.parse(localStorage.getItem("andre_deleted_photos_v1") || "[]"));
+      const addedItems = JSON.parse(localStorage.getItem("andre_added_photos_v1") || "[]");
+      const allGalleryItems = [...GALLERY_ITEMS, ...addedItems].filter(p => !deletedIds.has(p.id));
+      const rawList = filter === "all" ? allGalleryItems : allGalleryItems.filter(p => p.category === filter);
       const list = buildGalleryGroups(rawList);
+      const savedOrder = JSON.parse(localStorage.getItem("andre_gallery_order_v1") || "[]");
+      if (savedOrder.length) {
+        list.sort((a, b) => {
+          const ia = savedOrder.indexOf(`${a.category}::${a.title}`);
+          const ib = savedOrder.indexOf(`${b.category}::${b.title}`);
+          if (ia === -1 && ib === -1) return 0;
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia - ib;
+        });
+      }
 
       list.forEach(group => {
         const card = document.createElement("article");
@@ -3485,7 +3503,94 @@
         const editBar = document.createElement("div");
         editBar.className = "photo-edit-bar";
         mountPhotoEditBar(editBar, group.photos[0].id);
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "mini-edit-btn";
+        addBtn.textContent = "➕ 新增照片";
+        addBtn.addEventListener("click", () => {
+          const fi = document.createElement("input");
+          fi.type = "file";
+          fi.accept = "image/*";
+          fi.onchange = () => {
+            const file = fi.files && fi.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const added = JSON.parse(localStorage.getItem("andre_added_photos_v1") || "[]");
+              const newId = "custom-" + Date.now();
+              added.push({
+                id: newId,
+                category: group.category,
+                categoryLabel: group.categoryLabel,
+                title: group.title,
+                caption: "新增照片說明",
+                icon: group.icon,
+                accent: group.accent,
+                src: reader.result
+              });
+              localStorage.setItem("andre_added_photos_v1", JSON.stringify(added));
+              renderGallery(filter);
+            };
+            reader.readAsDataURL(file);
+          };
+          fi.click();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-edit-btn";
+        delBtn.style.color = "#c0392b";
+        delBtn.textContent = "🗑️ 刪除";
+        delBtn.addEventListener("click", () => {
+          const cur = getActiveItem();
+          if (!confirm(`確定要刪除這張照片（${cur.title}）嗎？`)) return;
+          const deleted = new Set(JSON.parse(localStorage.getItem("andre_deleted_photos_v1") || "[]"));
+          deleted.add(cur.id);
+          localStorage.setItem("andre_deleted_photos_v1", JSON.stringify(Array.from(deleted)));
+          renderGallery(filter);
+        });
+
+        const dragHint = document.createElement("span");
+        dragHint.className = "mini-edit-btn";
+        dragHint.style.cursor = "grab";
+        dragHint.textContent = "⠿ 拖曳排序";
+
+        editBar.appendChild(addBtn);
+        editBar.appendChild(delBtn);
+        editBar.appendChild(dragHint);
         meta.appendChild(editBar);
+
+        card.draggable = true;
+        card.dataset.groupKey = `${group.category}::${group.title}`;
+        card.addEventListener("dragstart", e => {
+          if (!document.body.classList.contains("photo-edit-mode")) {
+            e.preventDefault();
+            return;
+          }
+          e.dataTransfer.setData("text/plain", card.dataset.groupKey);
+          card.style.opacity = "0.5";
+        });
+        card.addEventListener("dragend", () => {
+          card.style.opacity = "";
+        });
+        card.addEventListener("dragover", e => {
+          if (document.body.classList.contains("photo-edit-mode")) e.preventDefault();
+        });
+        card.addEventListener("drop", e => {
+          if (!document.body.classList.contains("photo-edit-mode")) return;
+          e.preventDefault();
+          const fromKey = e.dataTransfer.getData("text/plain");
+          const toKey = card.dataset.groupKey;
+          if (!fromKey || fromKey === toKey) return;
+          const keys = Array.from(galleryGrid.querySelectorAll(".is-gallery-card")).map(c => c.dataset.groupKey);
+          const fromIdx = keys.indexOf(fromKey);
+          const toIdx = keys.indexOf(toKey);
+          if (fromIdx === -1 || toIdx === -1) return;
+          keys.splice(toIdx, 0, keys.splice(fromIdx, 1)[0]);
+          localStorage.setItem("andre_gallery_order_v1", JSON.stringify(keys));
+          renderGallery(filter);
+        });
 
         card.appendChild(meta);
         galleryGrid.appendChild(card);
